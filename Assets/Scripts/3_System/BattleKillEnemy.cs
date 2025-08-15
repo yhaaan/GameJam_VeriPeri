@@ -19,6 +19,8 @@ public class BattleKillEnemy : GameEvent
     {
         // Logic for when an enemy is killed
         Managers.Battle.ExpScore += deadBall.size;
+        Managers.Battle.Score.AddExperience(deadBall.cType, deadBall.size);
+        Managers.Battle.battlePlayerData.AddColorExp(deadBall);
         (Managers.Battle.events[EventType.BattleSpawnRandomBox] as BattleSpawnRandomBox).position = deadBall.transform.position;
         Managers.Battle.events[EventType.BattleSpawnRandomBox].ExecuteEvent();
         (Managers.UI.sceneUI as BattleSceneUI)?.UpdateScoreTxt();

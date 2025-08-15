@@ -23,5 +23,13 @@ public class BattleScene: BaseScene
         GameObject spawnerGO = Object.Instantiate(Resources.Load<GameObject>("Prefabs/Battle/BallSpawner"), Vector3.zero, Quaternion.identity);
         BallSpawner spawner = spawnerGO.GetComponent<BallSpawner>();
         spawner.Init(mapGO.GetComponent<SpriteRenderer>());
+
+        // score system & RGB system
+        ScoreSystem score = gameObject.GetOrAddComponent<ScoreSystem>();
+        score.Initialize();
+        Managers.Battle.Score = score;
+
+        RGBSystem rgb = gameObject.GetOrAddComponent<RGBSystem>();
+        Managers.Battle.RGB = rgb;
     }
 }

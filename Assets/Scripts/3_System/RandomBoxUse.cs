@@ -12,9 +12,9 @@ public class RandomBoxUse : GameEvent
 
     void ApplyItem()
     {
-        if(table.target == RandomBoxTarget.Player)
+        if (table.target == RandomBoxTarget.Player)
             Managers.Battle.battlePlayerData.GiveBuff(table.effectPlayer);
         else if (table.target == RandomBoxTarget.ColorBall)
-            Managers.Battle
+            Managers.Battle.battleBallSpawner.UseRandomItemOnBallSpawner(table.effectBall);
     }
 }

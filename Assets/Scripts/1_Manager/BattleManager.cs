@@ -9,10 +9,16 @@ public class BattleManager : GameManager
     public int maxBallCount { get; set; } = 200;
     public int ExpScore { get; set; }
 
+    public RGBSystem RGB {get;set;}
+    public ScoreSystem Score { get; set; }
+
     public override void Init()
     {
         battlePlayerData = new BattlePlayerData();
         ExpScore = 0;
+        RGB = null;
+        Score = null;
+        isPlaying = false;
         events = new Dictionary<EventType, GameEvent>();
         events.Add(EventType.BattleStart, new BattleStart());
         events.Add(EventType.BattleEnd, new BattleEnd());
@@ -25,7 +31,7 @@ public class BattleManager : GameManager
     async UniTaskVoid BattleGrowth(int scoreThres, int addingValue)
     {
         await UniTask.WaitUntil(() => isPlaying); // delay for the game to start
-        await UniTask.WaitUntil(() => ExpScore >= scoreThres || !isPlaying);
+        await UniTask.WaitUntil(() => Score.ExperienceScore >= scoreThres || !isPlaying);
         maxBallCount += addingValue;
     }
 }

@@ -22,6 +22,10 @@ public class BattlePlayerData
         GExp = 0.0f;
         BExp = 0.0f;
     }
+    public void AddColorExp(ColorBall ball)
+    {
+
+    }
     public void GiveBuff(RandomBoxEffectPlayer effect)
     {
         switch(effect)

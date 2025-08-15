@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class ColorBall : MonoBehaviour
 {
+    public ColorType cType;
     private Color color;
     public int size { get; set; }
 
