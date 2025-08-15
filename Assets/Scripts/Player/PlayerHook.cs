@@ -11,6 +11,7 @@ public class PlayerHook : MonoBehaviour
     public float stuckDuration = 1.5f;
 
     private GameObject hookPrefab;
+    private GameObject prefabBox;   
     
     // 하나의 GameObject 대신, 여러 개를 담을 수 있는 리스트로 변경
     [SerializeField]
@@ -19,6 +20,7 @@ public class PlayerHook : MonoBehaviour
     private void Start()
     {
         hookPrefab = Resources.Load<GameObject>("Prefabs/battle/Hook");
+        prefabBox = GameObject.Find("PrefabBox");
         // Player에 있던 LineRenderer는 이제 필요 없습니다.
     }
 
@@ -47,6 +49,8 @@ public class PlayerHook : MonoBehaviour
 
             // 생성된 Hook에 필요한 정보를 전달
             newHook.GetComponent<Hook>().Fire(transform, targetPosition, travelTime, stuckDuration);
+            // Hook의 부모를 prefabBox로 설정하여 관리
+            newHook.transform.SetParent(prefabBox.transform);
             
             // 활성화된 갈고리 리스트에 새로 생성된 갈고리를 추가
             activeHooks.Add(newHook);

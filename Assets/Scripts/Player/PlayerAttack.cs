@@ -10,10 +10,12 @@ public class PlayerAttack : MonoBehaviour
     public float fireRate = 1f;     // 공격 속도 (1초에 1번 발사)
 
     private float fireTimer = 0f; // 다음 발사까지의 시간을 추적하는 타이머
+    private GameObject bulletBox;
 
     private void Awake()
     {
         bulletPrefab = Resources.Load<GameObject>("Prefabs/Battle/Bullet");
+        bulletBox = GameObject.Find("PrefabBox");
     }
 
     private void Update()
@@ -59,9 +61,10 @@ public class PlayerAttack : MonoBehaviour
 
             // 탄환 프리팹을 내 위치에 생성
             GameObject bullet = Instantiate(bulletPrefab, transform.position, Quaternion.identity);
-
+            
             // 생성된 탄환에게 발사 방향을 알려줌
             bullet.GetComponent<Bullet>().SetDirection(direction);
+            bullet.transform.SetParent(bulletBox.transform);
         }
     }
 

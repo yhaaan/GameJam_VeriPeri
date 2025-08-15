@@ -4,7 +4,7 @@ public class Bullet : MonoBehaviour
 {
     // public 변수
     public float speed = 10f;
-    public float lifeTime = 3f; // 탄환 수명 (3초)
+    public float lifeTime = 3f;
 
     // private 변수
     private Vector2 direction;
@@ -13,7 +13,6 @@ public class Bullet : MonoBehaviour
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
-        // lifeTime 이후에 스스로 파괴되도록 예약
         Destroy(gameObject, lifeTime);
     }
 
@@ -21,6 +20,15 @@ public class Bullet : MonoBehaviour
     public void SetDirection(Vector2 dir)
     {
         direction = dir.normalized;
+
+        // --- 추가된 각도 설정 로직 ---
+        // 1. 방향 벡터(direction)를 사용하여 각도(angle)를 라디안 단위로 계산
+        // 2. Mathf.Rad2Deg를 곱해 각도를 디그리 단위로 변환
+        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+        
+        // 3. 쿼터니언으로 변환 후 transform.rotation에 적용하여 Z축을 중심으로 회전
+        transform.rotation = Quaternion.Euler(0, 0, angle);
+        // -------------------------
     }
 
     private void Update()
@@ -29,16 +37,10 @@ public class Bullet : MonoBehaviour
         rb.velocity = direction * speed;
     }
 
-    // 다른 Trigger Collider와 충돌했을 때 호출됨
     private void OnTriggerEnter2D(Collider2D other)
     {
-        // ColorBall 태그를 가진 적과 부딪혔을 때
         if (other.CompareTag("ColorBall"))
         {
-            // 여기에 적에게 데미지를 주는 코드를 나중에 추가할 수 있습니다.
-            // Debug.Log(other.name + " 을 맞췄습니다!");
-
-            // 적과 부딪히면 즉시 파괴
             Destroy(gameObject);
         }
     }
