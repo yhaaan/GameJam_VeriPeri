@@ -3,6 +3,10 @@ public enum SceneType
     StartScene,
     MainScene,
     BattleScene,
+    /// <summary>
+    /// 운세 선택 씬
+    /// </summary>
+    FortuneScene,
 }
 
 public enum Tags
