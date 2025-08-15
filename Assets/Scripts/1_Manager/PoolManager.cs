@@ -101,7 +101,7 @@ public class Pool
 public class Poolable : MonoBehaviour
 {
     public bool IsUsing;
-    private void OnDisable()
+    private void OnDestroy()
     {
         Managers.Pool.Push(gameObject);
     }

@@ -14,6 +14,7 @@ public class Managers : MonoBehaviour
     PoolManager pool = new ();
     TableManager table = new();
     ResourceManager resource = new();
+    BattleManager battle = new();
     //GameManager game = new();
     public static DataManager Data => Instance?.data;
     public static SoundManager Sound => Instance?.sound;
@@ -21,6 +22,7 @@ public class Managers : MonoBehaviour
     public static PoolManager Pool => Instance?.pool;
     public static TableManager Table => Instance?.table;
     public static ResourceManager Resource => Instance?.resource;
+    public static BattleManager Battle => Instance?.battle;
     //public static GameManager Game => Instance?.game;
 
     static Managers Init()
