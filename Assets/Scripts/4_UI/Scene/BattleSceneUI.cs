@@ -9,14 +9,23 @@ public class BattleSceneUI : UIScene
     [SerializeField] TextMeshProUGUI scoreTxt;
     [SerializeField] Image[] slider;
 
-    int remainTime;
+    float remainTime;
     WaitForSeconds wait1 = new (1f);
     public override void Init()
     {
         remainTime = 5 * 60; // 5 minutes in seconds
         StartCoroutine(UpdateTimeText());
     }
-
+    private void Update()
+    {
+        if(Managers.Battle.isPlaying)
+        {
+            remainTime = Mathf.Max(remainTime - Time.deltaTime, 0f);
+            remainTimeTxt.text = string.Format("{0:D2}:{1:D2}", (int)(remainTime / 60), (int)(remainTime % 60));
+            if (remainTime == 0f)
+                Managers.Battle.events[EventType.BattleEnd].ExecuteEvent();
+        }
+    }
     public void UpdateScoreTxt()
     {
         scoreTxt.text = Managers.Battle.ExpScore.ToString();
@@ -28,5 +37,15 @@ public class BattleSceneUI : UIScene
             remainTimeTxt.text = string.Format("{0:D2}:{1:D2}", remainTime / 60, remainTime % 60);
             yield return wait1;
         }
+    }
+
+    public void TestScoreAddBtn()
+    {
+        // instance kill enemy for test
+        Transform ballParentTr = GameObject.Find("ActiveBallParent").transform;
+
+        ColorBall testBall = ballParentTr.GetChild(1).GetComponent<ColorBall>();
+
+        testBall.ApplyDamage(50);
     }
 }

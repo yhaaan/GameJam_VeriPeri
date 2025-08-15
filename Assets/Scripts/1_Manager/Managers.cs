@@ -35,6 +35,7 @@ public class Managers : MonoBehaviour
 
         // Initialization of each manager
         Sound.Init();
+        Table.Init();
 
         return instance;
     }

@@ -4,7 +4,7 @@ using UnityEngine;
 public class BallSpawner : MonoBehaviour
 {
     [SerializeField] private ColorBall colorBallPrefab;
-    [SerializeField] private Transform spawnTr;
+    private Transform spawnTr;
 
     float[] factor = {.05f , .05f, .95f};
 
@@ -12,7 +12,10 @@ public class BallSpawner : MonoBehaviour
     WaitForSeconds spawnInterval = new(1f);
     public void Init(SpriteRenderer mapRenderer)
     {
+        Managers.Battle.battleBallSpawner = this;
+        Managers.Pool.Init();
         Managers.Pool.CreatePool(colorBallPrefab.gameObject, 10);
+        spawnTr = new GameObject("ActiveBallParent").transform;
         this.mapRenderer = mapRenderer;
         if(colorBallPrefab != null && spawnTr != null)
             StartCoroutine(SpawnBalls());
@@ -22,8 +25,9 @@ public class BallSpawner : MonoBehaviour
     {
         while(Managers.Battle.isPlaying)
         {
-            while(spawnTr.childCount <= Managers.Battle.maxBallCount)
+            while(spawnTr.childCount < Managers.Battle.maxBallCount)
             {
+                Debug.Log($"ballCount: {spawnTr.childCount}, maxCount:{Managers.Battle.maxBallCount}");
                 Collider2D[] overlaps;
                 Vector2 pos;
                 do
@@ -87,6 +91,34 @@ public class BallSpawner : MonoBehaviour
                 p.gameObject.GetComponent<ColorBall>().Init(c, Random.Range(1,5));
             }
             yield return spawnInterval;
+        }
+    }
+    public void UseRandomItemOnBallSpawner(RandomBoxEffectColorBall effect)
+    {
+        switch(effect)
+        {
+            case RandomBoxEffectColorBall.Spawn50BlackBallOfSize3:
+                break;
+            case RandomBoxEffectColorBall.Spawn30BlackBallOfSize5:
+                break;
+            case RandomBoxEffectColorBall.Spawn50PRedBallOfSize3:
+                break;
+            case RandomBoxEffectColorBall.Spawn30PRedBallOfSize5:
+                break;
+            case RandomBoxEffectColorBall.Spawn50PBlueBallOfSize3:
+                break;
+            case RandomBoxEffectColorBall.Spawn30PBlueBallOfSize5:
+                break;
+            case RandomBoxEffectColorBall.Spawn50PGreenBallOfSize3:
+                break;
+            case RandomBoxEffectColorBall.Spawn30PGreenBallOfSize5:
+                break;
+            case RandomBoxEffectColorBall.IncreaseMaxBall30:
+                break;
+            case RandomBoxEffectColorBall.IncreaseMaxBall50:
+                break;
+            case RandomBoxEffectColorBall.ReGenerateHalfBalls:
+                break;
         }
     }
 }

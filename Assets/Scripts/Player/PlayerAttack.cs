@@ -61,7 +61,7 @@ public class PlayerAttack : MonoBehaviour
             GameObject bullet = Instantiate(bulletPrefab, transform.position, Quaternion.identity);
 
             // 생성된 탄환에게 발사 방향을 알려줌
-            bullet.GetComponent<Bullet>().SetDirection(direction);
+            bullet.GetOrAddComponent<Bullet>().SetDirection(direction);
         }
     }
 

@@ -13,5 +13,6 @@ public class BattleEnd : GameEvent
     {
         // end logic, the variables relating "Playing" should be set here
         Managers.Battle.isPlaying = false;
+        Managers.UI.ShowPopupUI<UIPopupEndOfBattle>().Init();
     }
 }

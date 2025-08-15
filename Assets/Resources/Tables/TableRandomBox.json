@@ -1,0 +1,145 @@
+{
+    "RandomBoxes":
+    [
+        {
+            "index":1,
+            "target":"Player",
+            "effectPlayer":1,
+            "effectBall":0,
+            "description":"Increase number of USB which player throw"
+        },
+        {
+            "index":2,
+            "target":"Player",
+            "effectPlayer":2,
+            "effectBall":0,
+            "description":"Increase move speed"
+        },
+        {
+            "index":3,
+            "target":"Player",
+            "effectPlayer":3,
+            "effectBall":0,
+            "description":"Increase attack damage"
+        },
+        {
+            "index":4,
+            "target":"Player",
+            "effectPlayer":4,
+            "effectBall":0,
+            "description":"Attack more often"
+        },
+        {
+            "index":5,
+            "target":"Player",
+            "effectPlayer":5,
+            "effectBall":0,
+            "description":"Increase skill damage"
+        },
+        {
+            "index":6,
+            "target":"Player",
+            "effectPlayer":6,
+            "effectBall":0,
+            "description":"Use skill more often"
+        },
+        {
+            "index":7,
+            "target":"Player",
+            "effectPlayer":7,
+            "effectBall":0,
+            "description":"Reset Red exp"
+        },
+        {
+            "index":8,
+            "target":"Player",
+            "effectPlayer":8,
+            "effectBall":0,
+            "description":"Reset Green exp"
+        },
+        {
+            "index":9,
+            "target":"Player",
+            "effectPlayer":9,
+            "effectBall":0,
+            "description":"Reset Blue exp"
+        },
+        {
+            "index":10,
+            "target":"ColorBall",
+            "effectColorBall":0,
+            "effectBall":1,
+            "description":"Spawn Black balls of middle size"
+        },
+        {
+            "index":11,
+            "target":"ColorBall",
+            "effectColorBall":0,
+            "effectBall":2,
+            "description":"Spawn Black balls of large size"
+        },
+        {
+            "index":12,
+            "target":"ColorBall",
+            "effectColorBall":0,
+            "effectBall":3,
+            "description":"Spawn Red balls of middle size"
+        },
+        {
+            "index":13,
+            "target":"ColorBall",
+            "effectColorBall":0,
+            "effectBall":4,
+            "description":"Spawn Red balls of large size"
+        },
+        {
+            "index":14,
+            "target":"ColorBall",
+            "effectColorBall":0,
+            "effectBall":5,
+            "description":"Spawn Blue balls of middle size"
+        },
+        {
+            "index":15,
+            "target":"ColorBall",
+            "effectColorBall":0,
+            "effectBall":6,
+            "description":"Spawn Blue balls of large size"
+        },
+        {
+            "index":16,
+            "target":"ColorBall",
+            "effectColorBall":0,
+            "effectBall":7,
+            "description":"Spawn Green balls of middle size"
+        },
+        {
+            "index":17,
+            "target":"ColorBall",
+            "effectColorBall":0,
+            "effectBall":8,
+            "description":"Spawn Green balls of large size"
+        },
+        {
+            "index":18,
+            "target":"ColorBall",
+            "effectColorBall":0,
+            "effectBall":9,
+            "description":"Increase maximum ball count"
+        },
+        {
+            "index":19,
+            "target":"ColorBall",
+            "effectColorBall":0,
+            "effectBall":10,
+            "description":"Increase maximum ball count"
+        },
+        {
+            "index":20,
+            "target":"ColorBall",
+            "effectColorBall":0,
+            "effectBall":11,
+            "description":"Regenerate half of existing balls"
+        }
+    ]
+}

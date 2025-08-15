@@ -1,0 +1,49 @@
+using System.Collections.Generic;
+using UnityEditor;
+using UnityEngine;
+
+public class BattleSpawnRandomBox : GameEvent
+{
+    public Vector2 position;
+    int[] spawnScoreCondition = {50,100,200,500,1000,1100, 1200,1500,2000};
+    int[] grantBoxCount = { 1, 1, 1, 2, 3, 1, 1, 2, 3 };
+    int currentAchievedIndex = -1;
+    public BattleSpawnRandomBox()
+    {
+        currentAchievedIndex = -1;
+        evt += SpawnRandomBox;
+    }
+    protected override bool Condition()
+    {
+        if (position == null) return false;
+        if(Managers.Battle.ExpScore > Managers.Table.tableSpawnBox[currentAchievedIndex+1].thresholdScore)
+        //if(Managers.Battle.ExpScore > spawnScoreCondition[currentAchievedIndex+1])
+        {
+            currentAchievedIndex++;
+            return true;
+        }
+        return false;
+    }
+    void SpawnRandomBox()
+    {
+        // Logic to spawn a random box in the battle
+        List<Vector2> positionList = new();
+        for (int i = 0; i < Managers.Table.tableSpawnBox[currentAchievedIndex].numberOfBox; i++)
+        {
+            Vector2 pos;
+            bool CloseToExistingBox = false;
+            do
+            {
+                pos = position + new Vector2(Random.Range(-1, 1), Random.Range(-1, 1));
+                foreach (var existingPos in positionList)
+                    if (Vector2.Distance(pos, existingPos) < 1f)
+                        CloseToExistingBox = true;
+
+            } while (CloseToExistingBox);
+            GameObject box = GameObject.Instantiate(Resources.Load<GameObject>("Prefabs/Battle/RandomBox"), pos, Quaternion.identity);
+            box.GetComponent<RandomBox>().Init();
+        }
+//        Debug.Log("Spawn random box at player position");
+//        Managers.Battle.SpawnRandomBox();
+    }
+}

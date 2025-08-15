@@ -52,6 +52,9 @@ TagManager:
   - name: Ball
     uniqueID: 782279307
     locked: 0
+  - name: Bullet
+    uniqueID: 3833463529
+    locked: 0
   - name: Player
     uniqueID: 3858418287
     locked: 0

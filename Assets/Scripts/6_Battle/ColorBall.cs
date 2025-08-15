@@ -20,15 +20,17 @@ public class ColorBall : MonoBehaviour
         // for temporary
         maxHP = size * 10f; // Example: max HP is 10 times the size
         HP = maxHP;
-
-        StartCoroutine(WaitForDeath());
+    }
+    private void OnDisable()
+    {
+        HP = maxHP;
     }
     public bool GetHPStatus()
         => HP <= 0 ? true : false;
 
-    IEnumerator WaitForDeath()
+    void CheckBallDeath()
     {
-        yield return new WaitUntil(() => HP <= 0);
+        if (HP > 0) return;
 
         (Managers.Battle.events[EventType.BattleKillEnemy] as BattleKillEnemy).deadBall = this;
         Managers.Battle.events[EventType.BattleKillEnemy].ExecuteEvent();
@@ -39,5 +41,6 @@ public class ColorBall : MonoBehaviour
     public void ApplyDamage(float damage)
     {
         HP -= damage;
+        CheckBallDeath();
     }
 }
