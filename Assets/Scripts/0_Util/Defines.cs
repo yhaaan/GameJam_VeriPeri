@@ -9,6 +9,11 @@ public enum Tags
 {
     
 }
+public enum Layers
+{
+    Building,
+    Ball,
+}
 
 public enum  AudioType
 {

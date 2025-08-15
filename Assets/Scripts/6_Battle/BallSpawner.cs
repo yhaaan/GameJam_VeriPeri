@@ -9,10 +9,12 @@ public class BallSpawner : MonoBehaviour
 
     float[] factor = {.05f , .05f, .95f};
 
+    SpriteRenderer mapRenderer;
     WaitForSeconds spawnInterval = new(1f);
-    public void Init()
+    public void Init(SpriteRenderer mapRenderer)
     {
         Managers.Pool.CreatePool(colorBallPrefab.gameObject, ballCount);
+        this.mapRenderer = mapRenderer;
         if(colorBallPrefab != null && spawnTr != null)
             StartCoroutine(SpawnBalls());
     }
@@ -21,11 +23,19 @@ public class BallSpawner : MonoBehaviour
     {
         while(Managers.Battle.isPlaying)
         {
-            Vector2 camPos = new Vector2(
-                Random.Range(0f, Screen.width),
-                Random.Range(0f, Screen.height)
-            );
-            Vector2 pos =Camera.main.ScreenToWorldPoint(camPos);
+            Collider2D[] overlaps;
+            Vector2 pos;
+            do
+            {
+                pos = new Vector2
+                {
+                    x = Random.Range(-mapRenderer.bounds.size.x / 2, mapRenderer.bounds.size.x / 2),
+                    y = Random.Range(-mapRenderer.bounds.size.y / 2, mapRenderer.bounds.size.y / 2)
+                };
+                float size = Random.Range(1, 6);
+                overlaps = Physics2D.OverlapCircleAll(pos, size / Mathf.Sqrt(2f), LayerMask.GetMask(nameof(Layers.Building)) + LayerMask.GetMask(nameof(Layers.Ball)));
+            }
+            while (overlaps.Length != 0);
             Poolable p = Managers.Pool.Pop(colorBallPrefab.gameObject, spawnTr, pos);
 
             float rand = Random.Range(0f, 1f);

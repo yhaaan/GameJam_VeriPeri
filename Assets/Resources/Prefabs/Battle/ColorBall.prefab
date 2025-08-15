@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 7312981296003915655}
   - component: {fileID: 7400287161052422451}
   - component: {fileID: 3039454050040708233}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: ColorBall
   m_TagString: ColorBall
   m_Icon: {fileID: 0}
@@ -72,8 +72,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 782279307
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -133,6 +133,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b2d9b422089c60b44bb8f6dda249ec78, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  color: {r: 0, g: 0, b: 0, a: 0}
-  score: 0
-  speed: 0
