@@ -1,3 +1,4 @@
+using JetBrains.Annotations;
 using System.Collections;
 using UnityEngine;
 
@@ -18,6 +19,7 @@ public class ColorBall : MonoBehaviour
         // initialize HP
         // for temporary
         maxHP = size * 10f; // Example: max HP is 10 times the size
+        HP = maxHP;
 
         StartCoroutine(WaitForDeath());
     }

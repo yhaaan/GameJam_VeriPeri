@@ -5,6 +5,7 @@ TagManager:
   serializedVersion: 2
   tags:
   - ColorBall
+  - Building
   layers:
   - Default
   - TransparentFX
@@ -12,9 +13,9 @@ TagManager:
   - 
   - Water
   - UI
-  - 
-  - 
-  - 
+  - Building
+  - Ball
+  - Boundary
   - 
   - 
   - 
@@ -42,6 +43,15 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Map
+    uniqueID: 2073110951
+    locked: 0
+  - name: Building
+    uniqueID: 1209855039
+    locked: 0
+  - name: Ball
+    uniqueID: 782279307
+    locked: 0
   - name: Player
-    uniqueID: 3151721803
+    uniqueID: 3858418287
     locked: 0

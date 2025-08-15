@@ -8,6 +8,7 @@ public class BattleManager : GameManager
 
     public override void Init()
     {
+        ExpScore = 0;
         events.Add(EventType.BattleStart, new BattleStart());
         events.Add(EventType.BattleEnd, new BattleEnd());
         events.Add(EventType.BattleKillEnemy, new BattleKillEnemy());
