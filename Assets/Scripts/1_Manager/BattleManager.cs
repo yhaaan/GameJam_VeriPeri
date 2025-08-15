@@ -10,14 +10,15 @@ public class BattleManager : GameManager
     {
         events.Add(EventType.BattleStart, new BattleStart());
         events.Add(EventType.BattleEnd, new BattleEnd());
+        events.Add(EventType.BattleKillEnemy, new BattleKillEnemy());
         maxBallCount = 200; // Initial value, can be set dynamically
-        BattleGrowth(300, 250).Forget();
-        BattleGrowth(600, 300).Forget();
+        BattleGrowth(300, 50).Forget();
+        BattleGrowth(600, 50).Forget();
     }
-    async UniTaskVoid BattleGrowth(int scoreThres, int nextValue)
+    async UniTaskVoid BattleGrowth(int scoreThres, int addingValue)
     {
-        await UniTask.WaitUntil(() => isPlaying);
+        await UniTask.WaitUntil(() => isPlaying); // delay for the game to start
         await UniTask.WaitUntil(() => ExpScore >= scoreThres || !isPlaying);
-        maxBallCount += nextValue;
+        maxBallCount += addingValue;
     }
 }

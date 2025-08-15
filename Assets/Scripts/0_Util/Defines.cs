@@ -27,6 +27,7 @@ public enum EventType
 {
     BattleStart,
     BattleEnd,
+    BattleKillEnemy,
 }
 
 public enum BallType

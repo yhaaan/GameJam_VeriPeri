@@ -1,15 +1,41 @@
+using System.Collections;
 using UnityEngine;
 
 public class ColorBall : MonoBehaviour
 {
     private Color color;
-    private float size;
+    public int size { get; set; }
 
-    public void Init(Color c, float size)
+    float HP, maxHP;
+
+    public void Init(Color c, int size)
     {
         // Set the color of the ball
         color = c;
         GetComponent<SpriteRenderer>().color = color;
         this.size = size;
+
+        // initialize HP
+        // for temporary
+        maxHP = size * 10f; // Example: max HP is 10 times the size
+
+        StartCoroutine(WaitForDeath());
+    }
+    public bool GetHPStatus()
+        => HP <= 0 ? true : false;
+
+    IEnumerator WaitForDeath()
+    {
+        yield return new WaitUntil(() => HP <= 0);
+
+        (Managers.Battle.events[EventType.BattleKillEnemy] as BattleKillEnemy).deadBall = this;
+        Managers.Battle.events[EventType.BattleKillEnemy].ExecuteEvent();
+        // give score
+    }
+
+
+    public void ApplyDamage(float damage)
+    {
+        HP -= damage;
     }
 }
