@@ -7,6 +7,10 @@ public class Hook : MonoBehaviour
     [SerializeField]
     private Transform playerTransform;
 
+    // --- 추가된 변수 ---
+    private LineRenderer lineRenderer; 
+    // -----------------
+
     // private 변수
     private Vector2 startPosition;
     private Vector2 targetPosition;
@@ -15,122 +19,142 @@ public class Hook : MonoBehaviour
 
     // 상태 관리를 위한 변수들
     private bool isReturning = false;
-    private bool isStuck = false; // 적에게 박혔는지 확인
-    private float stuckDuration = 3f; // 박혀있을 시간 (3초)
+    private bool isStuck = false;
+    private float stuckDuration = 3f;
 
     private Rigidbody2D rb;
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
-        playerTransform = FindAnyObjectByType<PlayerMove>().transform;
+        // --- LineRenderer 컴포넌트 찾아오기 추가 ---
+        lineRenderer = GetComponent<LineRenderer>(); 
+        // -----------------------------------------
+        
+        // playerTransform을 자동으로 찾는 로직은 그대로 유지
+        if (playerTransform == null)
+        {
+            playerTransform = FindAnyObjectByType<PlayerMove>().transform;
+        }
     }
 
-    public void Fire(Transform player, Vector2 target, float time, float struckDuration)
+    
+    public void Fire(Transform player, Vector2 target, float time, float duration)
     {
         this.playerTransform = player;
         this.targetPosition = target;
         this.travelTime = time;
         this.startPosition = player.position;
-        this.stuckDuration = struckDuration;
+        this.stuckDuration = duration;
+
+        // --- 발사 시 LineRenderer 활성화 추가 ---
+        if(lineRenderer != null)
+        {
+            lineRenderer.enabled = true;
+        }
+        // ---------------------------------------
     }
 
     private void Update()
     {
-        // 만약 적에게 박혀있다면, 아무것도 하지 않고 대기
+        // --- 선 그리기 로직 추가 ---
+        // playerTransform이 있고 lineRenderer가 활성화 상태일 때만 선을 그림
+        if (playerTransform != null && lineRenderer != null && lineRenderer.enabled)
+        {
+            lineRenderer.SetPosition(0, playerTransform.position); // 시작점: 플레이어
+            lineRenderer.SetPosition(1, transform.position);       // 끝점: 나(갈고리)
+        }
+        // -------------------------
+
         if (isStuck)
         {
             return;
         }
 
-        // 돌아오는 중이라면
         if (isReturning)
         {
             HandleReturnMovement();
         }
-        // 날아가는 중이라면
         else
         {
             HandleFlyingMovement();
         }
     }
 
+    // OnTriggerEnter2D는 제공해주신 코드 그대로 유지 (Player, ColorBall 태그 사용)
     private void OnTriggerEnter2D(Collider2D other)
     {
-        // 이미 돌아오고 있거나 박혀있다면 충돌 무시
         if (isReturning || isStuck || other.CompareTag("Player"))
         {
             return;
         }
 
-        // "Enemy" 태그를 가진 오브젝트와 충돌했다면
-        if (other.CompareTag("Enemy"))
+        if (other.CompareTag("ColorBall"))
         {
             StickToEnemy(other.transform);
         }
-        // 그 외의 것과 충돌했다면 (벽 등)
         else
         {
             StartReturning();
         }
     }
 
-    // 날아가는 움직임 처리
+    // --- 오브젝트 파괴 시 호출될 OnDestroy 추가 ---
+    private void OnDestroy()
+    {
+        // 갈고리가 사라질 때 선도 함께 보이지 않게 처리
+        if (lineRenderer != null)
+        {
+            lineRenderer.enabled = false;
+        }
+    }
+    // ------------------------------------------
+
+    // 아래의 다른 메서드들은 제공해주신 코드와 동일하게 유지됩니다.
     private void HandleFlyingMovement()
     {
         elapsedTime += Time.deltaTime;
         float t = Mathf.Clamp01(elapsedTime / travelTime);
-        float easedT = 1 - Mathf.Pow(1 - t, 3); // EaseOutCubic
-
+        float easedT = 1 - Mathf.Pow(1 - t, 3);
         transform.position = Vector2.Lerp(startPosition, targetPosition, easedT);
-
-        // 목표 지점에 도달하면 돌아오기 시작
         if (t >= 1f)
         {
             StartReturning();
         }
     }
     
-    // 돌아오는 움직임 처리
     private void HandleReturnMovement()
     {
         float returnSpeed = 20f;
         Vector2 directionToPlayer = (playerTransform.position - transform.position).normalized;
         rb.velocity = directionToPlayer * returnSpeed;
-
         if (Vector2.Distance(playerTransform.position, transform.position) < 0.5f)
         {
             Destroy(gameObject);
         }
     }
 
-    // 적에게 갈고리를 고정시키는 함수
     private void StickToEnemy(Transform enemy)
     {
         isStuck = true;
-        rb.isKinematic = true; // 모든 물리 움직임 정지
+        rb.isKinematic = true;
         rb.velocity = Vector2.zero;
-        transform.SetParent(enemy); // 적의 자식으로 만들어 함께 움직이게 함
-
-        // 3초 후에 회수를 시작하는 코루틴 호출
+        transform.SetParent(enemy);
         StartCoroutine(StuckTimer());
     }
 
-    // 3초를 기다렸다가 회수를 시작하는 코루틴
     private IEnumerator StuckTimer()
     {
         yield return new WaitForSeconds(stuckDuration);
-
-        transform.SetParent(null); // 다시 부모-자식 관계 해제
+        transform.SetParent(null);
         isStuck = false;
         StartReturning();
     }
 
-    // 회수 상태로 전환하는 함수
     private void StartReturning()
     {
         isReturning = true;
-        rb.isKinematic = false; // 다시 물리엔진 영향 받도록 설정
+        rb.isKinematic = false;
         rb.velocity = Vector2.zero;
     }
 }

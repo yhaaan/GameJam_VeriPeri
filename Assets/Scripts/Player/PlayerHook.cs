@@ -1,59 +1,55 @@
 using UnityEngine;
+using System.Collections.Generic;
+using System.Linq; // 리스트 관리를 위해 추가
 
 public class PlayerHook : MonoBehaviour
 {
-    [Header("Hook Prefab")]
-    public GameObject hookPrefab;
-
     [Header("Hook Settings")]
-    public float maxDistance = 7f;      // 최대 사거리
-    public float travelTime = 0.4f;     // 갈고리가 최대 사거리까지 가는 데 걸리는 시간
-    public float stuckDuration = 1.5f;    // 갈고리가 적에게 박혀있을 시간
+    public int maxHooks = 1; // 동시에 존재할 수 있는 최대 갈고리 개수
+    public float maxDistance = 7f;
+    public float travelTime = 0.4f;
+    public float stuckDuration = 1.5f;
 
-    private LineRenderer lineRenderer;
+    private GameObject hookPrefab;
+    
+    // 하나의 GameObject 대신, 여러 개를 담을 수 있는 리스트로 변경
     [SerializeField]
-    private GameObject currentHook;
+    private List<GameObject> activeHooks = new List<GameObject>();
 
-    // ... Start(), Update(), DrawLine() 함수는 이전과 동일 ...
-    private void Start() { lineRenderer = GetComponent<LineRenderer>(); }
+    private void Start()
+    {
+        hookPrefab = Resources.Load<GameObject>("Prefabs/battle/Hook");
+        // Player에 있던 LineRenderer는 이제 필요 없습니다.
+    }
 
     private void Update()
     {
+        // 매 프레임 파괴된(null이 된) 갈고리를 리스트에서 자동으로 제거
+        activeHooks.RemoveAll(hook => hook == null);
+
         if (Input.GetMouseButtonDown(0))
         {
             FireHook();
-        } 
-        DrawLine();
+        }
+        // DrawLine() 호출은 여기서 삭제합니다.
     }
-    // --- 이 함수를 수정합니다 ---
+
     private void FireHook()
     {
-        if (currentHook == null)
+        // 현재 활성화된 갈고리 수가 최대 개수보다 적을 때만 발사 가능
+        if (activeHooks.Count < maxHooks)
         {
             Vector2 mousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
             Vector2 direction = (mousePosition - (Vector2)transform.position).normalized;
-            
-            // 갈고리의 최종 목표 위치 계산
             Vector2 targetPosition = (Vector2)transform.position + direction * maxDistance;
 
-            currentHook = Instantiate(hookPrefab, transform.position, Quaternion.identity);
+            GameObject newHook = Instantiate(hookPrefab, transform.position, Quaternion.identity);
 
-            // Hook 스크립트의 Fire 함수를 호출하여 필요한 정보를 전달
-            currentHook.GetComponent<Hook>().Fire(transform, targetPosition, travelTime, stuckDuration);
-        }
-    }
-    // (DrawLine 함수는 이전과 동일하게 유지)
-    private void DrawLine()
-    {
-        if (currentHook != null)
-        {
-            lineRenderer.enabled = true;
-            lineRenderer.SetPosition(0, transform.position);
-            lineRenderer.SetPosition(1, currentHook.transform.position);
-        }
-        else
-        {
-            lineRenderer.enabled = false;
+            // 생성된 Hook에 필요한 정보를 전달
+            newHook.GetComponent<Hook>().Fire(transform, targetPosition, travelTime, stuckDuration);
+            
+            // 활성화된 갈고리 리스트에 새로 생성된 갈고리를 추가
+            activeHooks.Add(newHook);
         }
     }
 }
