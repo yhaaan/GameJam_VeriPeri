@@ -2,6 +2,7 @@ public enum SceneType
 {
     StartScene,
     MainScene,
+    BattleScene,
 }
 
 public enum Tags
@@ -14,4 +15,18 @@ public enum  AudioType
     Master,
     BGM,
     SFX,
+}
+
+public enum EventType
+{
+    BattleStart,
+    BattleEnd,
+}
+
+public enum BallType
+{
+    None,
+    Black,
+    RGB,
+    Mix,
 }
