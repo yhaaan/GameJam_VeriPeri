@@ -12,6 +12,8 @@ public class ScoreSystem : MonoBehaviour
     [Header("Score Settings")]
     [Tooltip("크기별 점수 테이블 (index 0=크기1, 4=크기5)")]
     public int[] scoreBySize = new int[5] { 1, 2, 3, 4, 5 };
+    [Tooltip("블랙 구슬 점수 배수(운세 적용용). 경험 점수 자체는 이 배수의 영향을 받지 않습니다.")]
+    public float blackScoreMul = 1f;
 
     /// <summary>총 경험 점수(크기 합)</summary>
     public int ExperienceScore { get; private set; }
@@ -56,7 +58,8 @@ public class ScoreSystem : MonoBehaviour
         ExperienceScore = Mathf.Max(0, ExperienceScore + add);
         if (colorType == ColorType.Black)
         {
-            BlackScore = Mathf.Max(0, BlackScore + add);
+            int blackAdd = Mathf.RoundToInt(add * Mathf.Max(0f, blackScoreMul));
+            BlackScore = Mathf.Max(0, BlackScore + blackAdd);
         }
         OrbsCollected++;
         OnScoresChanged?.Invoke(ExperienceScore, BlackScore);

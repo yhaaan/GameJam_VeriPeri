@@ -154,6 +154,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   fillRatio: 0.01
+  redGainMul: 1
+  greenGainMul: 1
+  blueGainMul: 1
 --- !u!114 &8101709
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -167,6 +170,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   scoreBySize: 0a000000140000001e0000002d00000041000000
+  blackScoreMul: 1
 --- !u!4 &8101710
 Transform:
   m_ObjectHideFlags: 0
@@ -747,6 +751,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   startButton: {fileID: 321509064}
+  memorySceneButton: {fileID: 860955159}
   sceneLoader: {fileID: 1742532054}
 --- !u!1 &1248383780
 GameObject:
@@ -935,8 +940,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8d5272f9505dc4e49ab383930243b027, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  score: {fileID: 0}
-  rgb: {fileID: 0}
 --- !u!4 &1723030338
 Transform:
   m_ObjectHideFlags: 0

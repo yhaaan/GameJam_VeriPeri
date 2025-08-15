@@ -7,6 +7,7 @@ using UnityEngine.UI;
 public class MainMenuController : MonoBehaviour
 {
     public Button startButton;
+    public Button memorySceneButton;
     public SceneLoader sceneLoader;
 
     private void Awake()
@@ -17,6 +18,15 @@ public class MainMenuController : MonoBehaviour
             startButton.onClick.AddListener(() =>
             {
                 SceneLoader.Instance.LoadAdditive(SceneType.FortuneScene, unloadPrev: true);
+            });
+        }
+
+        if (memorySceneButton)
+        {
+            memorySceneButton.onClick.RemoveAllListeners();
+            memorySceneButton.onClick.AddListener(() =>
+            {
+                SceneLoader.Instance.LoadAdditive(SceneType.MemoryScene, unloadPrev: true);
             });
         }
     }

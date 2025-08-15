@@ -7,6 +7,7 @@ public enum SceneType
     /// 운세 선택 씬
     /// </summary>
     FortuneScene,
+    MemoryScene,
 }
 
 public enum Tags
