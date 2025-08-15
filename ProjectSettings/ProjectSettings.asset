@@ -4,7 +4,7 @@
 PlayerSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 26
-  productGUID: 8aab05a9ff649034a835c2351077f351
+  productGUID: a0d1e645bbdecb648a0726beefe3ec34
   AndroidProfiler: 0
   AndroidFilterTouchesWhenObscured: 0
   AndroidEnableSustainedPerformanceMode: 0
@@ -76,6 +76,7 @@ PlayerSettings:
   androidMinimumWindowWidth: 400
   androidMinimumWindowHeight: 300
   androidFullscreenMode: 1
+  androidAutoRotationBehavior: 1
   defaultIsNativeResolution: 1
   macRetinaSupport: 1
   runInBackground: 0
@@ -666,10 +667,10 @@ PlayerSettings:
   apiCompatibilityLevel: 6
   activeInputHandler: 0
   windowsGamepadBackendHint: 0
-  cloudProjectId: 29d48d47-1732-4266-b7aa-b002c8035c39
+  cloudProjectId: d87bf03c-3712-4978-bf76-539632cfc4fa
   framebufferDepthMemorylessMode: 0
   qualitySettingsNames: []
-  projectName: GameJam_VeriPeri
+  projectName: GameJam_VeriPeri 2025-08-15_17-39-33
   organizationId: glesu
   cloudEnabled: 0
   legacyClampBlendShapeWeights: 0
