@@ -1,0 +1,108 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+public class PoolManager
+{
+    Dictionary<string, Pool> pools = new();
+    Transform root;
+    public void Init()
+    {
+        if (root != null) return;
+        root = new GameObject("PoolRoot").transform;
+    }
+
+    public void CreatePool(GameObject origin, int count = 10)
+    {
+        if (pools.ContainsKey(origin.name))
+        {
+            Debug.LogWarning($"Pool for {origin.name} already exists.");
+            return;
+        }
+        Pool pool = new Pool();
+        Transform sRoot = new GameObject($"{origin.name}PoolRoot").transform;
+        pool.Init(origin, sRoot, count);
+        pools.Add(origin.name, pool);
+    }
+    public void Push(GameObject go)
+    {
+        if (go == null) return;
+        string name = go.name;
+        name.Replace("(Clone)", "");
+        if (!pools.ContainsKey(name))
+        {
+            Debug.LogWarning($"Pool for {name} does not exist.");
+            return;
+        }
+        Poolable poolable = go.GetOrAddComponent<Poolable>();
+        pools[name].Push(poolable);
+    }
+    public Poolable Pop(GameObject origin, Transform parent, Vector2 pos)
+    {
+        if (origin == null) return null;
+        string name = origin.name;
+        name.Replace("(Clone)", "");
+        if (!pools.ContainsKey(name))
+            CreatePool(origin);
+        Poolable p = pools[name].Pop(parent); 
+        p.transform.localPosition = pos;
+        return p;
+    }
+
+    public void Clear()
+    {
+        if(root != null)
+            for(int i = 0; i < root?.childCount; i++)
+                Object.Destroy(root?.GetChild(i)?.gameObject);
+        pools.Clear();
+    }
+}
+
+public class Pool
+{
+    public GameObject origin { get; private set; }
+    Transform root;
+    Queue<Poolable> poolQueue= new();
+
+    public void Init(GameObject origin, Transform parent, int count)
+    {
+        this.origin = origin;
+        root = parent ?? new GameObject($"{origin.name}PoolRoot").transform;
+        for (int i = 0; i < count; i++)
+            Push(Create());
+    }
+    Poolable Create()
+    {
+        GameObject go = Object.Instantiate(origin, root);
+        go.name = origin.name;
+        return go.GetOrAddComponent<Poolable>();
+    }
+    public void Push(Poolable p)
+    {
+        if (p == null) return;
+        p.gameObject.SetActive(false);
+        p.IsUsing = false;
+        poolQueue.Enqueue(p);
+    }
+    public Poolable Pop(Transform parent)
+    {
+        Poolable p;
+        if(poolQueue.Count > 0)
+            p = poolQueue.Dequeue();
+        else
+            p = Create();
+
+        p.gameObject.SetActive(true);
+        p.IsUsing = true;
+        p.transform.SetParent(parent);
+        return p;
+    }
+
+}
+public class Poolable : MonoBehaviour
+{
+    public bool IsUsing;
+    private void OnDisable()
+    {
+        Managers.Pool.Push(gameObject);
+    }
+}
