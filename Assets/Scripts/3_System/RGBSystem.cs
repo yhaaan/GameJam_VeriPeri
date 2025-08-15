@@ -11,6 +11,10 @@ public partial class RGBSystem : MonoBehaviour
 {
     [Header("RGB Settings")]
     [Range(0.001f, 1f)] public float fillRatio = 1f / 100f; // 예: 1/100 (남은 거리의 1%)
+    [Tooltip("R/G/B 채널 획득 배수(운세 적용용). 1이 기본, 3이면 3배 더 채워짐.")]
+    public float redGainMul = 1f;
+    public float greenGainMul = 1f;
+    public float blueGainMul = 1f;
 
     public int R { get; private set; }
     public int G { get; private set; }
@@ -45,15 +49,15 @@ public partial class RGBSystem : MonoBehaviour
         {
             case ColorType.Red:
                 PushHistory();
-                R = AddTowards255(R, intensityFactor);
+                R = AddTowards255(R, intensityFactor, redGainMul);
                 break;
             case ColorType.Green:
                 PushHistory();
-                G = AddTowards255(G, intensityFactor);
+                G = AddTowards255(G, intensityFactor, greenGainMul);
                 break;
             case ColorType.Blue:
                 PushHistory();
-                B = AddTowards255(B, intensityFactor);
+                B = AddTowards255(B, intensityFactor, blueGainMul);
                 break;
             case ColorType.Black:
                 // 블랙 오브: 직전 RGB 기록 하나를 되돌립니다(스택 pop). 점수는 유지.
@@ -67,9 +71,9 @@ public partial class RGBSystem : MonoBehaviour
             case ColorType.Mix:
                 // 혼합 타입: R/G/B 모두 증가(필요 시 조정). 기록은 한 번만 push.
                 PushHistory();
-                R = AddTowards255(R, intensityFactor);
-                G = AddTowards255(G, intensityFactor);
-                B = AddTowards255(B, intensityFactor);
+                R = AddTowards255(R, intensityFactor, redGainMul);
+                G = AddTowards255(G, intensityFactor, greenGainMul);
+                B = AddTowards255(B, intensityFactor, blueGainMul);
                 break;
         }
 
@@ -100,10 +104,10 @@ public partial class RGBSystem : MonoBehaviour
             return;
         }
 
-        PushHistory();
-        if (r > 0) R = AddTowards255(R, r / 255f);
-        if (g > 0) G = AddTowards255(G, g / 255f);
-        if (b > 0) B = AddTowards255(B, b / 255f);
+    PushHistory();
+    if (r > 0) R = AddTowards255(R, r / 255f, redGainMul);
+    if (g > 0) G = AddTowards255(G, g / 255f, greenGainMul);
+    if (b > 0) B = AddTowards255(B, b / 255f, blueGainMul);
 
         OnRGBChanged?.Invoke(R, G, B);
         EvaluateGoals();
@@ -170,13 +174,14 @@ public partial class RGBSystem : MonoBehaviour
     /// 현재 값에서 255까지 남은 거리의 일부(필 비율 × 강도 계수)를 더합니다.
     /// 최소 1씩 증가하여 정체를 방지합니다.
     /// </summary>
-    private int AddTowards255(int current, float intensityFactor)
+    private int AddTowards255(int current, float intensityFactor, float gainMul)
     {
         int remaining = 255 - current;
         if (remaining <= 0)
             return 255;
 
-        int delta = Mathf.Max(1, Mathf.RoundToInt(remaining * fillRatio * Mathf.Clamp01(intensityFactor)));
+        float factor = fillRatio * gainMul * Mathf.Clamp01(intensityFactor);
+        int delta = Mathf.Max(1, Mathf.RoundToInt(remaining * factor));
         return Mathf.Min(255, current + delta);
     }
 }
