@@ -15,6 +15,5 @@ public class BattleStart : GameEvent
     {
         // start logic, the variables relating "Playing" should be set here
         Managers.Battle.isPlaying = true;
-
     }
 }

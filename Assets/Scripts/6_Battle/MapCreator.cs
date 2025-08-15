@@ -20,7 +20,10 @@ public class MapCreator : MonoBehaviour
             Vector2 pos = new Vector2(Random.Range(-size.x / 2, size.x / 2), Random.Range(-size.y / 2, size.y / 2));
             Vector2 buildingSize = building.GetComponent<Renderer>().bounds.size;
 
-            Collider2D[] overlapBuildings = Physics2D.OverlapBoxAll(pos, buildingSize, 0f,LayerMask.GetMask(nameof(Layers.Building)));
+            Collider2D[] overlapBuildings = Physics2D.OverlapBoxAll(
+                pos, buildingSize, 0f,
+                LayerMask.GetMask(nameof(Layers.Building)) +
+                LayerMask.GetMask(nameof(Layers.Boundary)));
             while(overlapBuildings.Length != 0)
             {
                 pos = new Vector2(Random.Range(-size.x / 2, size.x / 2), Random.Range(-size.y / 2, size.y / 2));

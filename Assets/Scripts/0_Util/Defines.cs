@@ -13,6 +13,7 @@ public enum Layers
 {
     Building,
     Ball,
+    Boundary,
 }
 
 public enum  AudioType
