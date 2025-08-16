@@ -25,9 +25,12 @@ public class UIPopupEndOfBattle : UIPopup
             FailPanel.SetActive(false);
             clearResultTxt.text =
                 $"등급: {Enum.GetName(typeof(MemoryGrade), Managers.Battle.eval.grade)}\n"+
-                $"R: {(int)(Managers.Battle.RGB.R * 255)}, G: {(int)(Managers.Battle.RGB.G)}, B: {(int)(Managers.Battle.RGB.B)}\n" +
+                $"R: {(int)(Managers.Battle.RGB.R)}, G: {(int)(Managers.Battle.RGB.G)}, B: {(int)(Managers.Battle.RGB.B)}\n" +
                 $"추억 구슬 업그레이드 확률: {ps[(int)Managers.Battle.eval.grade]}\n" +
                 "결과는 추억보관소에서 확인하세요";
+            ballIcon.color = new Color(Managers.Battle.RGB.R / 255f,
+                Managers.Battle.RGB.G / 255f,
+                Managers.Battle.RGB.B / 255f);
         }
         else
         {

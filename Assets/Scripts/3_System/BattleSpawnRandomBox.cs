@@ -39,7 +39,8 @@ public class BattleSpawnRandomBox : GameEvent
             bool CloseToExistingBox = false;
             do
             {
-                pos = position + new Vector2(Random.Range(-5, 5), Random.Range(-5, 5));
+                CloseToExistingBox = false;
+                pos = position + new Vector2(Random.Range(-7, 7), Random.Range(-7, 7));
                 foreach (var existingPos in positionList)
                     if (Vector2.Distance(pos, existingPos) < Mathf.Sqrt(2f))
                         CloseToExistingBox = true;
