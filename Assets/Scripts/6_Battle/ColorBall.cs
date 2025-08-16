@@ -26,13 +26,26 @@ public class ColorBall : MonoBehaviour
     {
         HP = maxHP;
     }
+
+    public float GetHP() => HP;
     public bool GetHPStatus()
         => HP <= 0 ? true : false;
 
     void CheckBallDeath()
     {
         if (HP > 0) return;
-
+        if (transform.childCount > 0)
+        {
+            foreach (Hook hook in transform.GetComponentsInChildren<Hook>())
+            {
+                if (hook != null)
+                {
+                    hook.transform.SetParent(null);
+                    hook.StartReturning();
+                }
+            }
+            
+        }
         (Managers.Battle.events[EventType.BattleKillEnemy] as BattleKillEnemy).deadBall = this;
         Managers.Battle.events[EventType.BattleKillEnemy].ExecuteEvent();
         // give score
