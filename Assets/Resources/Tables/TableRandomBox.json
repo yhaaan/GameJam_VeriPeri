@@ -6,140 +6,168 @@
             "target":"Player",
             "effectPlayer":1,
             "effectBall":0,
-            "description":"Increase number of USB which player throw"
+            "description":"새로운 포트를 열어 더 많은 기억을 수용합니다.",
+            "maximumCount":20
         },
         {
             "index":2,
             "target":"Player",
             "effectPlayer":2,
             "effectBall":0,
-            "description":"Increase move speed"
+            "description":"프로세서의 쿨럭을 높여, 몸체의 반응을 가속합니다.",
+            "maximumCount":4
         },
         {
             "index":3,
             "target":"Player",
             "effectPlayer":3,
             "effectBall":0,
-            "description":"Increase attack damage"
+            "description":"출력전압을 증폭해, 기본공격의 신호를 강화합니다.",
+            "maximumCount":3
         },
         {
             "index":4,
             "target":"Player",
             "effectPlayer":4,
             "effectBall":0,
-            "description":"Attack more often"
+            "description":"패킷 전송률을 최적화하여, 공격 주기가 빨라집니다.",
+            "maximumCount":4
         },
         {
             "index":5,
             "target":"Player",
             "effectPlayer":5,
             "effectBall":0,
-            "description":"Increase skill damage"
+            "description":"연산모듈이 업그레이드 되어 스킬의 알고리즘이 정밀해집니다.",
+            "maximumCount":5
         },
         {
             "index":6,
             "target":"Player",
             "effectPlayer":6,
             "effectBall":0,
-            "description":"Use skill more often"
+            "description":"Red 채널이 초기화되어 데이터의 색상이 정돈됩니다.",
+            "maximumCount":2
         },
         {
             "index":7,
             "target":"Player",
             "effectPlayer":7,
             "effectBall":0,
-            "description":"Reset Red exp"
+            "description":"Green 채널이 초기화되어 데이터의 흐름이 안정화됩니다.",
+            "maximumCount":2
         },
         {
             "index":8,
             "target":"Player",
             "effectPlayer":8,
             "effectBall":0,
-            "description":"Reset Green exp"
+            "description":"Blue 채널이 초기화되어 기억의 파형이 재정렬됩니다.",
+            "maximumCount":2
         },
         {
             "index":9,
             "target":"Player",
             "effectPlayer":9,
             "effectBall":0,
-            "description":"Reset Blue exp"
+            "description":"히트박스 캐시가 확장되어, 기본 타격의 범위가 연장됩니다.",
+            "maximumCount":4
         },
         {
             "index":10,
-            "target":1,
-            "effectColorBall":0,
-            "effectBall":1,
-            "description":"Spawn Black balls of middle size"
+            "target":"Player",
+            "effectPlayer":10,
+            "effectBall":0,
+            "description":"출력 프로토콜이 확장되어, 스킬의 영향반경이 넓어집니다.",
+            "maximumCount":2
         },
         {
             "index":11,
             "target":1,
             "effectColorBall":0,
-            "effectBall":2,
-            "description":"Spawn Black balls of large size"
+            "effectBall":1,
+            "description":"검은 공백 데이터가 구체로 응축됩니다.",
+            "maximumCount":2
         },
         {
             "index":12,
             "target":1,
             "effectColorBall":0,
-            "effectBall":3,
-            "description":"Spawn Red balls of middle size"
+            "effectBall":2,
+            "description":"거대한 검은 구체가 생성됩니다.",
+            "maximumCount":3
         },
         {
             "index":13,
             "target":1,
             "effectColorBall":0,
-            "effectBall":4,
-            "description":"Spawn Red balls of large size"
+            "effectBall":3,
+            "description":"Red 채널의 프래그먼트가 대량 발생합니다.",
+            "maximumCount":2
         },
         {
             "index":14,
             "target":1,
             "effectColorBall":0,
-            "effectBall":5,
-            "description":"Spawn Blue balls of middle size"
+            "effectBall":4,
+            "description":"대형 Red 채널의 프래그먼트가 압축된 형태로 생성됩니다.",
+            "maximumCount":3
         },
         {
             "index":15,
             "target":1,
             "effectColorBall":0,
-            "effectBall":6,
-            "description":"Spawn Blue balls of large size"
+            "effectBall":5,
+            "description":"Blue 채널의 프래그먼트가 대량 발생합니다.",
+            "maximumCount":2
         },
         {
             "index":16,
             "target":1,
             "effectColorBall":0,
-            "effectBall":7,
-            "description":"Spawn Green balls of middle size"
+            "effectBall":6,
+            "description":"대형 Blue 채널의 프래그먼트가 압축된 형태로 생성됩니다.",
+            "maximumCount":3
         },
         {
             "index":17,
             "target":1,
             "effectColorBall":0,
-            "effectBall":8,
-            "description":"Spawn Green balls of large size"
+            "effectBall":7,
+            "description":"Green 채널의 프래그먼트가 대량 발생합니다.",
+            "maximumCount":2
         },
         {
             "index":18,
             "target":1,
             "effectColorBall":0,
-            "effectBall":9,
-            "description":"Increase maximum ball count"
+            "effectBall":8,
+            "description":"대형 Green 채널의 프래그먼트가 압축된 형태로 생성됩니다.",
+            "maximumCount":3
         },
         {
             "index":19,
             "target":1,
             "effectColorBall":0,
-            "effectBall":10,
-            "description":"Increase maximum ball count"
+            "effectBall":9,
+            "description":"버퍼 캐시의 용량이 확장됩니다.",
+            "maximumCount":2
         },
         {
             "index":20,
             "target":1,
             "effectColorBall":0,
+            "effectBall":10,
+            "description":"더 큰 메모리 영역이 확보됩니다.",
+            "maximumCount":3
+        },
+        {
+            "index":21,
+            "target":1,
+            "effectColorBall":0,
             "effectBall":11,
-            "description":"Regenerate half of existing balls"
+            "description":"가비지 컬렉션이 실행됩니다.",
+            "maximumCount":3
         }
     ]
 }
