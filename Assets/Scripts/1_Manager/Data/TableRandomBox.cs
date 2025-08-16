@@ -14,7 +14,5 @@ public class TableRandomBox
     public RandomBoxEffectPlayer effectPlayer;
     public RandomBoxEffectColorBall effectBall;
     public string description;
-    public string effectString;
-    public int maximumCount;
 
 }

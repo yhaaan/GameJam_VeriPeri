@@ -1,22 +1,14 @@
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 
 public class PoolManager
 {
     Dictionary<string, Pool> pools = new();
     Transform root;
-
-    public Transform FindPoolRoot(Poolable p)
-    {
-        Pool pool = pools[p.name.Replace("(Clone)", "")];
-        return pool.root;
-    }
     public void Init()
     {
         if (root != null) return;
         root = new GameObject("PoolRoot").transform;
-        Object.DontDestroyOnLoad(root);
     }
 
     public void CreatePool(GameObject origin, int count = 10)
@@ -27,10 +19,9 @@ public class PoolManager
             return;
         }
         Pool pool = new Pool();
-        pools.Add(origin.name, pool);
         Transform sRoot = new GameObject($"{origin.name}PoolRoot").transform;
-        sRoot.SetParent(root);
         pool.Init(origin, sRoot, count);
+        pools.Add(origin.name, pool);
     }
     public void Push(GameObject go)
     {
@@ -69,7 +60,7 @@ public class PoolManager
 public class Pool
 {
     public GameObject origin { get; private set; }
-    public Transform root { get;private set; }
+    Transform root;
     Queue<Poolable> poolQueue= new();
 
     public void Init(GameObject origin, Transform parent, int count)
@@ -111,17 +102,8 @@ public class Pool
 public class Poolable : MonoBehaviour
 {
     public bool IsUsing;
-    static bool IsQuitting = false;
-    private void OnApplicationQuit()
+    private void OnDestroy()
     {
-        IsQuitting = true;
-    }
-    private void OnDisable()
-    {
-        if (IsQuitting) return;
-        if(Managers.Pool.FindPoolRoot(this) == null ||
-          !Managers.Pool.FindPoolRoot(this).gameObject.activeSelf ||
-          !transform.parent.gameObject.activeSelf) return;
         Managers.Pool.Push(gameObject);
     }
 }
