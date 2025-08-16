@@ -7,7 +7,6 @@ public class BattleManager : GameManager
     public BallSpawner battleBallSpawner { get; set; }
     public bool isPlaying { get; set; }
     public int maxBallCount { get; set; } = 200;
-    public int ExpScore { get; set; }
 
     public RGBSystem RGB {get;set;}
     public ScoreSystem Score { get; set; }
@@ -15,7 +14,6 @@ public class BattleManager : GameManager
     public override void Init()
     {
         battlePlayerData = new BattlePlayerData();
-        ExpScore = 0;
         RGB = null;
         Score = null;
         isPlaying = false;
@@ -24,7 +22,7 @@ public class BattleManager : GameManager
         events.Add(EventType.BattleEnd, new BattleEnd());
         events.Add(EventType.BattleKillEnemy, new BattleKillEnemy());
         events.Add(EventType.BattleSpawnRandomBox, new BattleSpawnRandomBox());
-        maxBallCount = 5; // Initial value, can be set dynamically
+        maxBallCount = 200; // Initial value, can be set dynamically
         BattleGrowth(300, 50).Forget();
         BattleGrowth(600, 50).Forget();
     }

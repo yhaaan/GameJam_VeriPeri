@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using TMPro;
 using UnityEngine;
@@ -14,8 +15,21 @@ public class BattleSceneUI : UIScene
     public override void Init()
     {
         remainTime = 5 * 60; // 5 minutes in seconds
+        slider[0].fillAmount = 0;
+        slider[1].fillAmount = 0;
+        slider[2].fillAmount = 0;
+        Managers.Battle.RGB.OnRGBChanged += UpdateRGBGauge;
         StartCoroutine(UpdateTimeText());
     }
+
+    private void UpdateRGBGauge(int r, int g, int b)
+    {
+        slider[0].fillAmount = Managers.Battle.RGB.R / 255f;
+        slider[1].fillAmount = Managers.Battle.RGB.G / 255f;
+        slider[2].fillAmount = Managers.Battle.RGB.B / 255f;
+        Debug.Log(Managers.Battle.RGB.R + " " + Managers.Battle.RGB.G + " " + Managers.Battle.RGB.B);
+    }
+
     private void Update()
     {
         if(Managers.Battle.isPlaying)
@@ -28,13 +42,13 @@ public class BattleSceneUI : UIScene
     }
     public void UpdateScoreTxt()
     {
-        scoreTxt.text = Managers.Battle.ExpScore.ToString();
+        scoreTxt.text = Managers.Battle.Score.ExperienceScore.ToString();
     }
     IEnumerator UpdateTimeText()
     {
         while(Managers.Battle.isPlaying && remainTime >= 0)
         {
-            remainTimeTxt.text = string.Format("{0:D2}:{1:D2}", remainTime / 60, remainTime % 60);
+            remainTimeTxt.text = string.Format("{0:D2}:{1:D2}", (int)remainTime / 60, (int)remainTime % 60);
             yield return wait1;
         }
     }

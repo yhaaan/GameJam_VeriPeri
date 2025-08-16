@@ -16,7 +16,7 @@ public class BattleSpawnRandomBox : GameEvent
     protected override bool Condition()
     {
         if (position == null) return false;
-        if(Managers.Battle.ExpScore > Managers.Table.tableSpawnBox[currentAchievedIndex+1].thresholdScore)
+        if(Managers.Battle.Score.ExperienceScore > Managers.Table.tableSpawnBox[currentAchievedIndex+1].thresholdScore)
         //if(Managers.Battle.ExpScore > spawnScoreCondition[currentAchievedIndex+1])
         {
             currentAchievedIndex++;
