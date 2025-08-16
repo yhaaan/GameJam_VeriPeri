@@ -16,8 +16,11 @@ public partial class RGBSystem : MonoBehaviour
     public float greenGainMul = 1f;
     public float blueGainMul = 1f;
 
+    [field: SerializeField]
     public int R { get; private set; }
+    [field: SerializeField]
     public int G { get; private set; }
+    [field: SerializeField]
     public int B { get; private set; }
 
     /// <summary>
@@ -36,6 +39,13 @@ public partial class RGBSystem : MonoBehaviour
     private bool _whiteReached;
     private bool _perfectReached;
     private readonly Stack<Vector3Int> _history = new Stack<Vector3Int>(); // RGB 기록 스택(직전 기록 되돌리기)
+
+    void Start()
+    {
+        redGainMul = FortuneEffectApplier.Instance.RedGainMultiplier;
+        greenGainMul = FortuneEffectApplier.Instance.GreenGainMultiplier;
+        blueGainMul = FortuneEffectApplier.Instance.BlueGainMultiplier;
+    }
 
     /// <summary>
     /// 특정 색 타입과 강도(0~255)를 입력받아 해당 채널을 255를 향해 증가시킵니다.

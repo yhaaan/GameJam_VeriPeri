@@ -28,7 +28,8 @@ public class BattleSpawnRandomBox : GameEvent
     {
         // Logic to spawn a random box in the battle
         List<Vector2> positionList = new();
-        for (int i = 0; i < Managers.Table.tableSpawnBox[currentAchievedIndex].numberOfBox; i++)
+        var scale = FortuneEffectApplier.Instance.RandomBoxCountMultiplier;
+        for (int i = 0; i < Managers.Table.tableSpawnBox[currentAchievedIndex].numberOfBox * scale; i++)
         {
             Vector2 pos;
             bool CloseToExistingBox = false;
