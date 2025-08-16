@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using System.Collections;
 
@@ -16,6 +17,7 @@ public class Hook : MonoBehaviour
     private Vector2 targetPosition;
     private float travelTime = 0.4f;
     private float elapsedTime = 0f;
+    private float skilldamage;
 
     // 상태 관리를 위한 변수들
     private bool isReturning = false;
@@ -38,7 +40,12 @@ public class Hook : MonoBehaviour
         }
     }
 
-    
+    private void Start()
+    {
+        skilldamage = Managers.Battle.battlePlayerData.skillAttack;
+    }
+
+
     public void Fire(Transform player, Vector2 target, float time, float duration)
     {
         this.playerTransform = player;
@@ -82,8 +89,7 @@ public class Hook : MonoBehaviour
             HandleFlyingMovement();
         }
     }
-
-    // OnTriggerEnter2D는 제공해주신 코드 그대로 유지 (Player, ColorBall 태그 사용)
+    
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (isReturning || isStuck || other.CompareTag("Player"))
@@ -142,12 +148,34 @@ public class Hook : MonoBehaviour
         rb.isKinematic = true;
         rb.velocity = Vector2.zero;
         transform.SetParent(enemy);
-        StartCoroutine(StuckTimer());
+        StartCoroutine(StuckTimer(enemy.GetComponent<ColorBall>()));
     }
 
-    private IEnumerator StuckTimer()
+    private IEnumerator StuckTimer(ColorBall enemy)
     {
-        yield return new WaitForSeconds(stuckDuration);
+        // 적의 데미지 처리 스크립트를 가져옵니다. (여기서는 ColorBall.cs로 가정)
+        // 지속 시간 동안 반복할 타이머
+        float elapsedTime = 0f;
+        float damageInterval = 0.25f; // 데미지를 주는 주기
+
+        // stuckDuration 시간 동안 루프를 반복
+        while (elapsedTime < stuckDuration)
+        {
+            // skilldamage의 1/4 만큼 데미지를 줌
+            enemy.ApplyDamage(skilldamage*damageInterval);
+            if (enemy.GetHPStatus() || enemy == null)
+            {
+                transform.SetParent(null);
+                isStuck = false;
+                StartReturning();
+                yield break; // 적이 죽거나 null이 되면 루프 종료
+            }
+            // 0.25초 동안 대기
+            yield return new WaitForSeconds(damageInterval);
+            // 경과 시간에 주기를 더함
+            elapsedTime += damageInterval;
+        }
+        // 루프가 끝나면 원래 로직 수행
         transform.SetParent(null);
         isStuck = false;
         StartReturning();

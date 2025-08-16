@@ -41,6 +41,7 @@ public class ColorBall : MonoBehaviour
 
     public void ApplyDamage(float damage)
     {
+        Debug.Log("Damaged! : "+ damage + " Hp: " + HP);
         HP -= damage;
         CheckBallDeath();
     }

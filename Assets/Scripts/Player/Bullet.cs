@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class Bullet : MonoBehaviour
@@ -5,6 +6,7 @@ public class Bullet : MonoBehaviour
     // public 변수
     public float speed = 10f;
     public float lifeTime = 3f;
+    private float damage;
 
     // private 변수
     private Vector2 direction;
@@ -14,6 +16,11 @@ public class Bullet : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         Destroy(gameObject, lifeTime);
+    }
+
+    private void Start()
+    {
+        damage = Managers.Battle.battlePlayerData.attack;
     }
 
     // PlayerAttack 스크립트가 호출하여 발사 방향을 지정해주는 함수
@@ -41,6 +48,7 @@ public class Bullet : MonoBehaviour
     {
         if (other.CompareTag("ColorBall"))
         {
+            other.GetComponent<ColorBall>().ApplyDamage(damage);
             Destroy(gameObject);
         }
     }
