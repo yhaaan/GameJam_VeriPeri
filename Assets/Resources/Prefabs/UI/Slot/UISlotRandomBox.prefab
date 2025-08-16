@@ -35,8 +35,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 275}
-  m_SizeDelta: {x: -40, y: -650}
+  m_AnchoredPosition: {x: 0, y: 260}
+  m_SizeDelta: {x: -40, y: -580}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4915717446048448630
 CanvasRenderer:
@@ -244,8 +244,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 130}
-  m_SizeDelta: {x: 400, y: 200}
+  m_AnchoredPosition: {x: 0, y: 120}
+  m_SizeDelta: {x: 350, y: 200}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6356132467622712046
 CanvasRenderer:
@@ -646,13 +646,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   titleTxt: {fileID: 1553311466243672650}
   descTxt1: {fileID: 8123348411998406904}
-  desxTxt2: {fileID: 7157912557697820550}
+  descTxt2: {fileID: 7157912557697820550}
   table:
     index: 0
     target: 0
     effectPlayer: 0
     effectBall: 0
     description: 
+    effectString: 
     maximumCount: 0
 --- !u!1 &7388988098571011928
 GameObject:
@@ -689,7 +690,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: -140}
-  m_SizeDelta: {x: 400, y: 200}
+  m_SizeDelta: {x: 350, y: 200}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3154773467609957159
 CanvasRenderer:

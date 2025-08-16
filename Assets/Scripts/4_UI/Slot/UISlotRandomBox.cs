@@ -6,7 +6,7 @@ public class UISlotRandomBox : UISlot
 {
     [SerializeField] TextMeshProUGUI titleTxt;
     [SerializeField] TextMeshProUGUI descTxt1;
-    [SerializeField] TextMeshProUGUI desxTxt2;
+    [SerializeField] TextMeshProUGUI descTxt2;
 
     public TableRandomBox table;
     GameObject boxPref;
@@ -18,8 +18,9 @@ public class UISlotRandomBox : UISlot
             Debug.LogWarning("There's no table data on UISlotRandomBox");
             return;
         }
-        titleTxt.text = string.Format("적용 대상: {0}", Enum.GetName(typeof(RandomBoxTarget),table.target));
+        titleTxt.text = string.Format("{0}", Enum.GetName(typeof(RandomBoxTarget),table.target));
         descTxt1.text = table.description;
+        descTxt2.text = table.effectString;
 //        string description = table.effectPlayer == RandomBoxEffectPlayer.None ?
 //            Enum.GetName(typeof(RandomBoxEffectColorBall), table.effectBall) :
 //            Enum.GetName(typeof(RandomBoxEffectPlayer), table.effectPlayer);
