@@ -43,7 +43,6 @@ public class PlayerAttack : MonoBehaviour
     private void FindAndShootAtClosestEnemy()
     {
         
-        if(playerHook.ActiveHooks.Count > 0) return;// usb가 활성화면 작동 안함
         
         // 1. 공격 범위 내의 모든 ColorBall 태그를 가진 적을 찾음
         Collider2D[] enemiesInRange = Physics2D.OverlapCircleAll(transform.position, bm.battlePlayerData.attackRange)
