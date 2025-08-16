@@ -1,6 +1,7 @@
 using UnityEngine;
 public class UIPopupSelectRandomBox : UIPopup
 {
+    public RandomBox box;
     UISlotRandomBox[] uiSlots = { null, null, null };
     public override void Init()
     {
@@ -26,6 +27,7 @@ public class UIPopupSelectRandomBox : UIPopup
         for (int i = 0; i < uiSlots.Length; i++)
         {
             uiSlots[i].table = tableData[i];
+            uiSlots[i].Init();
         }
     }
 }

@@ -10,6 +10,8 @@ public class BattleManager : GameManager
 
     public RGBSystem RGB {get;set;}
     public ScoreSystem Score { get; set; }
+    public int CompletedScore { get; set; }
+    public RunResultEvaluator eval { get; set; }
 
     public override void Init()
     {
@@ -22,7 +24,8 @@ public class BattleManager : GameManager
         events.Add(EventType.BattleEnd, new BattleEnd());
         events.Add(EventType.BattleKillEnemy, new BattleKillEnemy());
         events.Add(EventType.BattleSpawnRandomBox, new BattleSpawnRandomBox());
-        maxBallCount = 200; // Initial value, can be set dynamically
+        var additionalBallCount = FortuneEffectApplier.Instance?.MaxBallPlus;
+        maxBallCount = 200 + (additionalBallCount ?? 0); // Initial value, can be set dynamically
         BattleGrowth(300, 50).Forget();
         BattleGrowth(600, 50).Forget();
     }

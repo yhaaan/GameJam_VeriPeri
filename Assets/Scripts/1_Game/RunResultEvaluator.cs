@@ -10,9 +10,10 @@ public class RunResultEvaluator : MonoBehaviour
     public RGBSystem rgbSystem;
     public GradeSystem gradeSystem;
     public MemoryRepository memoryRepository;
+    public MemoryGrade grade;
 
     [ContextMenu("Evaluate Now")]
-    public void EvaluateNow()
+    public int EvaluateNow()
     {
         if (!scoreSystem) scoreSystem = FindObjectOfType<ScoreSystem>();
         if (!rgbSystem) rgbSystem = FindObjectOfType<RGBSystem>();
@@ -22,21 +23,25 @@ public class RunResultEvaluator : MonoBehaviour
         if (!scoreSystem || !rgbSystem || !gradeSystem || !memoryRepository)
         {
             Debug.LogWarning("Evaluator: 필요한 시스템이 없습니다.");
-            return;
+            return 0;
         }
 
         // 경험 점수 미달 체크(실패 처리 지점은 게임 규칙에 맞춰 확장)
         if (scoreSystem.ExperienceScore < 1000)
         {
             Debug.Log("게임 실패: 경험 점수 미달");
-            return;
+            return 0;
         }
 
         // 우선 등급 없이 경험 점수만으로 총점 시작
         int preliminaryTotal = scoreSystem.ExperienceScore;
 
         // 등급 계산(README 정책)
-        var grade = gradeSystem.EvaluateGrade(rgbSystem.R, rgbSystem.G, rgbSystem.B, scoreSystem.BlackScore, preliminaryTotal);
+        var grade = gradeSystem.EvaluateGrade(
+            (int)Mathf.Clamp(rgbSystem.R,0,255),
+            (int)Mathf.Clamp(rgbSystem.G,0,255),
+            (int)Mathf.Clamp(rgbSystem.B,0,255),
+            scoreSystem.BlackScore, preliminaryTotal);
         int bonus = gradeSystem.GetBonus(grade);
 
         int finalTotal = preliminaryTotal + bonus;
@@ -46,5 +51,7 @@ public class RunResultEvaluator : MonoBehaviour
         var record = memoryRepository.Add(grade, data);
 
         Debug.Log($"RunResult: Grade={grade}, Bonus={bonus}, Exp={scoreSystem.ExperienceScore}, Black={scoreSystem.BlackScore}, Final={finalTotal}, MemoryId={record.id}");
+        this.grade = grade;
+        return bonus;
     }
 }

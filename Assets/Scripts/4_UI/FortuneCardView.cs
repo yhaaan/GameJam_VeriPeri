@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -6,8 +7,8 @@ using UnityEngine.UI;
 /// </summary>
 public class FortuneCardView : MonoBehaviour
 {
-    public Text titleText;
-    public Text descText;
+    public TextMeshProUGUI titleText;
+    public TextMeshProUGUI descText;
     public Button selectButton;
 
     private FortuneData _data;

@@ -66,77 +66,77 @@
         },
         {
             "index":10,
-            "target":"ColorBall",
+            "target":1,
             "effectColorBall":0,
             "effectBall":1,
             "description":"Spawn Black balls of middle size"
         },
         {
             "index":11,
-            "target":"ColorBall",
+            "target":1,
             "effectColorBall":0,
             "effectBall":2,
             "description":"Spawn Black balls of large size"
         },
         {
             "index":12,
-            "target":"ColorBall",
+            "target":1,
             "effectColorBall":0,
             "effectBall":3,
             "description":"Spawn Red balls of middle size"
         },
         {
             "index":13,
-            "target":"ColorBall",
+            "target":1,
             "effectColorBall":0,
             "effectBall":4,
             "description":"Spawn Red balls of large size"
         },
         {
             "index":14,
-            "target":"ColorBall",
+            "target":1,
             "effectColorBall":0,
             "effectBall":5,
             "description":"Spawn Blue balls of middle size"
         },
         {
             "index":15,
-            "target":"ColorBall",
+            "target":1,
             "effectColorBall":0,
             "effectBall":6,
             "description":"Spawn Blue balls of large size"
         },
         {
             "index":16,
-            "target":"ColorBall",
+            "target":1,
             "effectColorBall":0,
             "effectBall":7,
             "description":"Spawn Green balls of middle size"
         },
         {
             "index":17,
-            "target":"ColorBall",
+            "target":1,
             "effectColorBall":0,
             "effectBall":8,
             "description":"Spawn Green balls of large size"
         },
         {
             "index":18,
-            "target":"ColorBall",
+            "target":1,
             "effectColorBall":0,
             "effectBall":9,
             "description":"Increase maximum ball count"
         },
         {
             "index":19,
-            "target":"ColorBall",
+            "target":1,
             "effectColorBall":0,
             "effectBall":10,
             "description":"Increase maximum ball count"
         },
         {
             "index":20,
-            "target":"ColorBall",
+            "target":1,
             "effectColorBall":0,
             "effectBall":11,
             "description":"Regenerate half of existing balls"

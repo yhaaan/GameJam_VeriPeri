@@ -24,6 +24,10 @@ public class BattleScene: BaseScene
         RGBSystem rgb = gameObject.GetOrAddComponent<RGBSystem>();
         Managers.Battle.RGB = rgb;
 
+        gameObject.GetOrAddComponent<GradeSystem>();
+        gameObject.GetOrAddComponent<MemoryRepository>();
+        Managers.Battle.eval = gameObject.GetOrAddComponent<RunResultEvaluator>();
+
         // Ball spawner
         GameObject spawnerGO = Object.Instantiate(Resources.Load<GameObject>("Prefabs/Battle/BallSpawner"), Vector3.zero, Quaternion.identity);
         BallSpawner spawner = spawnerGO.GetComponent<BallSpawner>();
@@ -31,5 +35,8 @@ public class BattleScene: BaseScene
 
         // UI
         Managers.UI.ShowSceneUI<BattleSceneUI>().Init();
+
+        // 운세 효과 적용
+        FortuneEffectApplier.Instance.ApplyFromContext();
     }
 }
