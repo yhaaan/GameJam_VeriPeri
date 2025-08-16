@@ -17,26 +17,26 @@ public class FortuneDatabase
     {
         return new List<FortuneData>
         {
-            // 1 나는야 럭키가이~ 랜덤 박스 소환 2배!!
-            new FortuneData { title = "나는야 럭키가이~", description = "랜덤 박스 소환 2배!!", type = FortuneDataType.RandomBoxCountMultiplier, scale = 2f },
-            // 2 빠빠빨간맛~ 얻는 R값 3배!
-            new FortuneData { title = "빠빠빨간맛~", description = "얻는 R값 3배!", type = FortuneDataType.RGBRedGainMultiplier, scale = 3f },
-            // 3 초록인간의 초록한 하루 얻는 G값 3배!
-            new FortuneData { title = "초록인간의 초록한 하루", description = "얻는 G값 3배!", type = FortuneDataType.RGBGreenGainMultiplier, scale = 3f },
-            // 4 블루웬즈데이 얻는 B값 3배!
-            new FortuneData { title = "블루웬즈데이", description = "얻는 B값 3배!", type = FortuneDataType.RGBBlueGainMultiplier, scale = 3f },
-            // 5 내 심장의 색깔은 블랙 검은 구슬의 점수 2배 증가!
-            new FortuneData { title = "내 심장의 색깔은 블랙", description = "검은 구슬의 점수 2배 증가!", type = FortuneDataType.BlackScoreMultiplier, scale = 2f },
-            // 6 강인한 하루 플레이어의 모든 기본 수치 +1
-            new FortuneData { title = "강인한 하루", description = "플레이어의 모든 기본 수치 +1", type = FortuneDataType.PlayerAllBaseStatsPlus, scale = 1f },
-            // 7 USB 업데이트 처음 USB 수 3개로 시작
-            new FortuneData { title = "USB 업데이트", description = "처음 USB 수 3개로 시작", type = FortuneDataType.InitialUSBCount, scale = 3f },
-            // 8 구슬구슬구슬 최대 구슬 생성 +100
-            new FortuneData { title = "구슬구슬구슬", description = "최대 구슬 생성 +100", type = FortuneDataType.MaxOrbsPlus, scale = 100f },
-            // 9 묻고 떠블로 가! 얻는 R,G,B 값 2배!
-            new FortuneData { title = "묻고 떠블로 가!", description = "얻는 R,G,B 값 2배!", type = FortuneDataType.RGBAllGainMultiplier, scale = 2f },
-            // 10 고민하지 말고 ㄱ 게임 중 한 번 RGB 값 초기화 가능
-            new FortuneData { title = "고민하지 말고 ㄱ", description = "게임 중 한 번 RGB 값 초기화 가능 (점수는 유지)", type = FortuneDataType.OneTimeRGBResetUnlock, scale = 1f },
+            // Lucky Patch v2.0 — 시스템 RNG 부스터 적용. 랜덤 박스 드롭률 200% 증가.
+            new FortuneData { title = "Lucky Patch v2.0", description = "시스템 RNG 부스터 적용. 랜덤 박스 드롭률 200% 증가.", type = FortuneDataType.RandomBoxCountMultiplier, scale = 2f },
+            // Red Protocol — R(Value) 채굴 알고리즘 가속. 획득 R값 ×3.
+            new FortuneData { title = "Red Protocol", description = "R(Value) 채굴 알고리즘 가속. 획득 R값 ×3.", type = FortuneDataType.RGBRedGainMultiplier, scale = 3f },
+            // Green Kernel — G(Value) 메모리 증폭. 획득 G값 ×3.
+            new FortuneData { title = "Green Kernel", description = "G(Value) 메모리 증폭. 획득 G값 ×3.", type = FortuneDataType.RGBGreenGainMultiplier, scale = 3f },
+            // Blue Screen Wednesday — B(Value) 렌더링 최적화. 획득 B값 ×3.
+            new FortuneData { title = "Blue Screen Wednesday", description = "B(Value) 렌더링 최적화. 획득 B값 ×3.", type = FortuneDataType.RGBBlueGainMultiplier, scale = 3f },
+            // Black Encryption — 암호화 구슬(Black Sphere) 처리 속도 향상. 검은 구슬 점수 ×2.
+            new FortuneData { title = "Black Encryption", description = "암호화 구슬(Black Sphere) 처리 속도 향상. 검은 구슬 점수 ×2.", type = FortuneDataType.BlackScoreMultiplier, scale = 2f },
+            // Hardening Patch — 보안 업데이트 완료. 플레이어 기본 스탯 전부 +1.
+            new FortuneData { title = "Hardening Patch", description = "보안 업데이트 완료. 플레이어 기본 스탯 전부 +1.", type = FortuneDataType.PlayerAllBaseStatsPlus, scale = 1f },
+            // USB Bootloader — 부팅 시 외부 장치 인식 완료. 시작 USB 개수 = 3.
+            new FortuneData { title = "USB Bootloader", description = "부팅 시 외부 장치 인식 완료. 시작 USB 개수 = 3.", type = FortuneDataType.InitialUSBCount, scale = 3f },
+            // Thread.Spawn(Marble, +100) — 멀티스레드 실행. 최대 구슬 생성량 +100.
+            new FortuneData { title = "Thread.Spawn(Marble, +100)", description = "멀티스레드 실행. 최대 구슬 생성량 +100.", type = FortuneDataType.MaxOrbsPlus, scale = 100f },
+            // Double Command — RGB 데이터 전송 최적화. 획득 R,G,B 값 ×2.
+            new FortuneData { title = "Double Command", description = "RGB 데이터 전송 최적화. 획득 R,G,B 값 ×2.", type = FortuneDataType.RGBAllGainMultiplier, scale = 2f },
+            // System Restore Point — 긴급 복구 모듈 활성화. 게임 중 1회 RGB 값 초기화 가능 (점수 유지).
+            new FortuneData { title = "System Restore Point", description = "긴급 복구 모듈 활성화. 게임 중 1회 RGB 값 초기화 가능 (점수 유지).", type = FortuneDataType.OneTimeRGBResetUnlock, scale = 1f },
         };
     }
 }

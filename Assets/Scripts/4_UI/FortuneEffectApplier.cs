@@ -22,12 +22,6 @@ public class FortuneEffectApplier : Singleton<FortuneEffectApplier>
         ResetValues();
     }
 
-    private void Start()
-    {
-        // 선택된 운세를 읽어 적용 및 저장
-        ApplyFromContext();
-    }
-
     private void ResetValues()
     {
         RandomBoxCountMultiplier = 1f;
@@ -41,10 +35,11 @@ public class FortuneEffectApplier : Singleton<FortuneEffectApplier>
         OneTimeRGBResetUnlocked = false;
     }
 
-    private void ApplyFromContext()
+    public void ApplyFromContext()
     {
         var ctx = GameContext.HasInstance ? GameContext.Instance : null;
         var data = ctx != null ? ctx.selectedFortune : null;
+        Debug.Log($"Applying fortune: {data?.title}");
         if (data == null) return;
 
         float scale = data.scale;
