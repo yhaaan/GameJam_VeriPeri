@@ -1,23 +1,26 @@
 public class BattlePlayerData
 {
-    public int numberOfUSB;
-    public float moveSpeed;
-    public float damage;
-    public float attackRate;
-    public float skillDamage;
-    public float skillRate;
+    public float attack; //평타 공격력
+    public float attackRate; //평타 공격 주기 *
+    public float attackRange; //평타 공격 범위 *
+    public float speed; //이동 속도 *
+    public float skillAttack; //스킬 공격력
+    public float skillRange; //스킬 공격 범위 *
+    public int skillUsbCount; // 최대 사용개수 *
+    
     public float RExp;
     public float GExp;
     public float BExp;
 
     public BattlePlayerData()
     {
-        numberOfUSB = 1;
-        moveSpeed = 1.0f;
-        damage = 1.0f;
-        attackRate = 1.0f; // 1 attack per second
-        skillDamage = 5.0f;
-        skillRate = 5.0f; // 1 attack per 5 seconds
+        attack = 0.5f;
+        attackRate = 1.0f;
+        attackRange = 3.0f;
+        speed = 3.0f;
+        skillAttack = 1.0f; 
+        skillRange = 5.0f; 
+        skillUsbCount = 1;
         RExp = 0.0f;
         GExp = 0.0f;
         BExp = 0.0f;
@@ -31,22 +34,19 @@ public class BattlePlayerData
         switch(effect)
         {
             case RandomBoxEffectPlayer.NumberOfUSB:
-                numberOfUSB++;
+                skillUsbCount++;
                 break;
             case RandomBoxEffectPlayer.MoveSpeed:
-                moveSpeed /= 1.1f;
+                speed += 1f;
                 break;
             case RandomBoxEffectPlayer.Damage:
-                damage += 1;
+                attack += 1;
                 break;
             case RandomBoxEffectPlayer.AttackRate:
-                attackRate *= 1.2f;
+                attackRate += 1f;
                 break;
             case RandomBoxEffectPlayer.SkillDamage:
-                skillDamage += 3;
-                break;
-            case RandomBoxEffectPlayer.SkillRate:
-                skillRate /= 1.2f;
+                skillAttack += 3;
                 break;
             case RandomBoxEffectPlayer.ResetR:
                 RExp.Equals(0.0f);

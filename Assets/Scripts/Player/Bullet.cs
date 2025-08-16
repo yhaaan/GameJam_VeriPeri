@@ -27,7 +27,7 @@ public class Bullet : MonoBehaviour
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
         
         // 3. 쿼터니언으로 변환 후 transform.rotation에 적용하여 Z축을 중심으로 회전
-        transform.rotation = Quaternion.Euler(0, 0, angle);
+        transform.rotation = Quaternion.Euler(0, 0, angle+90f);
         // -------------------------
     }
 

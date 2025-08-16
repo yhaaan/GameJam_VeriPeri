@@ -7,12 +7,16 @@ public class PlayerHook : MonoBehaviour
     [Header("Hook Settings")]
     public int maxHooks = 1; // 동시에 존재할 수 있는 최대 갈고리 개수
     public float maxDistance = 7f;
-    public float travelTime = 0.4f;
-    public float stuckDuration = 1.5f;
+    [SerializeField]
+    private float travelTime = 0.4f;
+    
+    [SerializeField]
+    private float stuckDuration = 3f;
 
     private GameObject hookPrefab;
-    private GameObject prefabBox;   
+    private GameObject prefabBox;
     
+    private BattleManager bm;
     // 하나의 GameObject 대신, 여러 개를 담을 수 있는 리스트로 변경
     [SerializeField]
     private List<GameObject> activeHooks = new List<GameObject>();
@@ -20,6 +24,7 @@ public class PlayerHook : MonoBehaviour
 
     private void Start()
     {
+        bm = Managers.Battle;
         hookPrefab = Resources.Load<GameObject>("Prefabs/battle/Hook");
         prefabBox = GameObject.Find("PrefabBox");
         // Player에 있던 LineRenderer는 이제 필요 없습니다.
@@ -40,11 +45,11 @@ public class PlayerHook : MonoBehaviour
     private void FireHook()
     {
         // 현재 활성화된 갈고리 수가 최대 개수보다 적을 때만 발사 가능
-        if (activeHooks.Count < maxHooks)
+        if (activeHooks.Count < bm.battlePlayerData.skillUsbCount)
         {
             Vector2 mousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
             Vector2 direction = (mousePosition - (Vector2)transform.position).normalized;
-            Vector2 targetPosition = (Vector2)transform.position + direction * maxDistance;
+            Vector2 targetPosition = (Vector2)transform.position + direction * bm.battlePlayerData.skillRange;
 
             // --- 추가된 각도 계산 로직 ---
             // 1. 발사 방향(direction)으로부터 각도를 계산합니다 (단위: 디그리).

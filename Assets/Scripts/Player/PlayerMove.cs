@@ -4,12 +4,13 @@ using UnityEngine;
 
 public class PlayerMove : MonoBehaviour
 {
-    public float speed = 5f;
     private Rigidbody2D rb;
     private Vector2 moveInput;
+    private BattleManager bm;
 
     private void Start()
     {
+        bm = Managers.Battle;
         rb = GetComponent<Rigidbody2D>();
     }
 
@@ -23,6 +24,6 @@ public class PlayerMove : MonoBehaviour
     private void FixedUpdate()
     {
         // Move the player
-        rb.MovePosition(rb.position + moveInput * speed * Time.fixedDeltaTime);
+        rb.MovePosition(rb.position + moveInput * bm.battlePlayerData.speed * Time.fixedDeltaTime);
     }
 }
