@@ -92,7 +92,7 @@ public class Hook : MonoBehaviour
     
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (isReturning || isStuck || other.CompareTag("Player"))
+        if (isReturning || isStuck || other.CompareTag("Player") || other.CompareTag("Building"))
         {
             return;
         }

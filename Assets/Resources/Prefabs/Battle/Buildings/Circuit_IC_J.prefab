@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 4320106023055586060}
   m_Layer: 0
   m_Name: Circuit_IC_J
-  m_TagString: Untagged
+  m_TagString: Building
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

@@ -144,7 +144,7 @@ GameObject:
   - component: {fileID: 2434554006851915963}
   m_Layer: 0
   m_Name: Circuit_IC_A
-  m_TagString: Untagged
+  m_TagString: Building
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -242,7 +242,7 @@ GameObject:
   - component: {fileID: 7974906616032971468}
   m_Layer: 6
   m_Name: Area
-  m_TagString: Untagged
+  m_TagString: Building
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
