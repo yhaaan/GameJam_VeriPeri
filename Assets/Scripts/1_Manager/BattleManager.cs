@@ -10,6 +10,8 @@ public class BattleManager : GameManager
 
     public RGBSystem RGB {get;set;}
     public ScoreSystem Score { get; set; }
+    public int CompletedScore { get; set; }
+    public RunResultEvaluator eval { get; set; }
 
     public override void Init()
     {

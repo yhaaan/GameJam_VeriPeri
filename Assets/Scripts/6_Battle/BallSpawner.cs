@@ -47,7 +47,7 @@ public class BallSpawner : MonoBehaviour
             while(spawnTr.childCount < Managers.Battle.maxBallCount)
             {
                 // calculate index for determination of size and color
-                float size = 0;
+                int size = 0;
                 int Idx = 0;
                 if (Managers.Battle.Score.ExperienceScore > 1001)
                     Idx = 4;
@@ -155,9 +155,81 @@ public class BallSpawner : MonoBehaviour
 
                 ColorBall ball = p.gameObject.GetOrAddComponent<ColorBall>();
                 ball.cType = bType;
-                ball.Init(c, Random.Range(1,5));
+                ball.Init(c, size);
             }
             yield return spawnInterval;
+        }
+    }
+    void SpawnBall(int fixedSize, ColorType fixedType, int num)
+    {
+        for(int i=0; i<num; i++)
+        {
+            Collider2D[] overlaps;
+            Vector2 pos;
+            do
+            {
+                pos = new Vector2
+                {
+                    x = Random.Range(-mapRenderer.bounds.size.x / 2, mapRenderer.bounds.size.x / 2),
+                    y = Random.Range(-mapRenderer.bounds.size.y / 2, mapRenderer.bounds.size.y / 2)
+                };
+                //float size = Random.Range(1, 6);
+                overlaps = Physics2D.OverlapCircleAll(
+                    pos, fixedSize / Mathf.Sqrt(2f), 
+                    LayerMask.GetMask(nameof(Layers.Building)) + 
+                    LayerMask.GetMask(nameof(Layers.Ball)) +
+                    LayerMask.GetMask(nameof(Layers.Boundary))
+                    );
+            }
+            while (overlaps.Length != 0);
+            Poolable p = Managers.Pool.Pop(colorBallPrefab.gameObject, spawnTr, pos);
+            ColorBall ball = p.gameObject.GetOrAddComponent<ColorBall>();
+            ball.cType = fixedType;
+            Color c;
+            switch(fixedType)
+            {
+                case ColorType.Black:
+                    c = Color.black;
+                    break;
+                case ColorType.Red:
+                    c = Color.red;
+                    break;
+                case ColorType.Blue:
+                    c = Color.blue;
+                    break;
+                case ColorType.Green:
+                    c = Color.green;
+                    break;
+    //                    case ColorType.RGB:
+    //                        rand = Random.Range(0f, 1f);
+    //                        if(rand < 0.33f)
+    //                            c = Color.red;
+    //                        else if (rand < 0.66f)
+    //                            c = Color.green;
+    //                        else
+    //                            c = Color.blue;
+    //                        break;
+                case ColorType.Mix:
+                    Vector3 val = new Vector3
+                    (
+                        Random.Range(0,255) / 255f,
+                        Random.Range(0,255) / 255f,
+                        Random.Range(0,255) / 255f
+                    );
+                    // case of radial calibration, which means mixed ball is more valuable than pure color
+    //                        float calibFactor = 1f / val.magnitude;
+
+                    // case of linear calibration, which means all balls has same value
+                    float calibFactor = 1f / (val.x + val.y + val.z);
+                    val *= calibFactor;
+                    c = new Color(val.x,val.y,val.z);
+                    break;
+                default:
+                    c = Color.clear;
+                    break;
+            }
+            ball.Init(c, fixedSize);
+
         }
     }
     public void UseRandomItemOnBallSpawner(RandomBoxEffectColorBall effect)
@@ -165,26 +237,39 @@ public class BallSpawner : MonoBehaviour
         switch(effect)
         {
             case RandomBoxEffectColorBall.Spawn50BlackBallOfSize3:
+                SpawnBall(3, ColorType.Black, 50);
                 break;
             case RandomBoxEffectColorBall.Spawn30BlackBallOfSize5:
+                SpawnBall(5, ColorType.Black, 30);
                 break;
             case RandomBoxEffectColorBall.Spawn50PRedBallOfSize3:
+                SpawnBall(3, ColorType.Red, 50);
                 break;
             case RandomBoxEffectColorBall.Spawn30PRedBallOfSize5:
+                SpawnBall(5, ColorType.Red, 30);
                 break;
             case RandomBoxEffectColorBall.Spawn50PBlueBallOfSize3:
+                SpawnBall(3, ColorType.Blue, 50);
                 break;
             case RandomBoxEffectColorBall.Spawn30PBlueBallOfSize5:
+                SpawnBall(5, ColorType.Blue, 30);
                 break;
             case RandomBoxEffectColorBall.Spawn50PGreenBallOfSize3:
+                SpawnBall(3, ColorType.Green, 50);
                 break;
             case RandomBoxEffectColorBall.Spawn30PGreenBallOfSize5:
+                SpawnBall(5, ColorType.Green, 30);
                 break;
             case RandomBoxEffectColorBall.IncreaseMaxBall30:
+                Managers.Battle.maxBallCount += 30;
                 break;
             case RandomBoxEffectColorBall.IncreaseMaxBall50:
+                Managers.Battle.maxBallCount += 50;
                 break;
             case RandomBoxEffectColorBall.ReGenerateHalfBalls:
+                int count = spawnTr.childCount;
+                for(int i=0; i<count*0.5; i++)
+                    Managers.Pool.Push(spawnTr.GetChild(0).gameObject);
                 break;
         }
     }

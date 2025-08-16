@@ -86,6 +86,11 @@ public partial class RGBSystem : MonoBehaviour
     /// - (0,0,0)인 경우: 블랙 오브로 간주하여 직전 기록을 되돌립니다.
     /// - 그 외: 한 번 히스토리 푸시 후, r/g/b 각각의 강도(0~255)에 비례하여 해당 채널을 증가.
     /// </summary>
+    public void Init()
+    {
+        Mana
+    }
+
     public void AddColorRGB(int r, int g, int b)
     {
         r = Mathf.Clamp(r, 0, 255);
