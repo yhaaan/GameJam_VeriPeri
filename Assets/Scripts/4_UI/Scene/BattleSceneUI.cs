@@ -22,7 +22,7 @@ public class BattleSceneUI : UIScene
         StartCoroutine(UpdateTimeText());
     }
 
-    private void UpdateRGBGauge(int r, int g, int b)
+    private void UpdateRGBGauge(float r, float g, float b)
     {
         slider[0].fillAmount = Managers.Battle.RGB.R / 255f;
         slider[1].fillAmount = Managers.Battle.RGB.G / 255f;

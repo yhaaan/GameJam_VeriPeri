@@ -36,7 +36,11 @@ public class RunResultEvaluator : MonoBehaviour
         int preliminaryTotal = scoreSystem.ExperienceScore;
 
         // 등급 계산(README 정책)
-        var grade = gradeSystem.EvaluateGrade(rgbSystem.R, rgbSystem.G, rgbSystem.B, scoreSystem.BlackScore, preliminaryTotal);
+        var grade = gradeSystem.EvaluateGrade(
+            (int)Mathf.Clamp(rgbSystem.R,0,255),
+            (int)Mathf.Clamp(rgbSystem.G,0,255),
+            (int)Mathf.Clamp(rgbSystem.B,0,255),
+            scoreSystem.BlackScore, preliminaryTotal);
         int bonus = gradeSystem.GetBonus(grade);
 
         int finalTotal = preliminaryTotal + bonus;

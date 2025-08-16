@@ -22,6 +22,8 @@ public class PlayerHook : MonoBehaviour
     {
         hookPrefab = Resources.Load<GameObject>("Prefabs/battle/Hook");
         prefabBox = GameObject.Find("PrefabBox");
+        if (prefabBox == null)
+            prefabBox = new GameObject("PrefabBox");
         // Player에 있던 LineRenderer는 이제 필요 없습니다.
     }
 
