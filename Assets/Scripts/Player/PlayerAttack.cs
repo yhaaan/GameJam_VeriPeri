@@ -11,11 +11,13 @@ public class PlayerAttack : MonoBehaviour
 
     private float fireTimer = 0f; // 다음 발사까지의 시간을 추적하는 타이머
     private GameObject bulletBox;
+    private PlayerHook playerHook;
 
     private void Awake()
     {
         bulletPrefab = Resources.Load<GameObject>("Prefabs/Battle/Bullet");
         bulletBox = GameObject.Find("PrefabBox");
+        playerHook = GetComponentInChildren<PlayerHook>();
     }
 
     private void Update()
@@ -36,6 +38,9 @@ public class PlayerAttack : MonoBehaviour
 
     private void FindAndShootAtClosestEnemy()
     {
+        
+        if(playerHook.ActiveHooks.Count > 0) return;// usb가 활성화면 작동 안함
+        
         // 1. 공격 범위 내의 모든 ColorBall 태그를 가진 적을 찾음
         Collider2D[] enemiesInRange = Physics2D.OverlapCircleAll(transform.position, attackRange)
                                               .Where(c => c.CompareTag("ColorBall"))

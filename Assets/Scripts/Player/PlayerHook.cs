@@ -16,6 +16,7 @@ public class PlayerHook : MonoBehaviour
     // 하나의 GameObject 대신, 여러 개를 담을 수 있는 리스트로 변경
     [SerializeField]
     private List<GameObject> activeHooks = new List<GameObject>();
+    public List<GameObject> ActiveHooks => activeHooks;
 
     private void Start()
     {

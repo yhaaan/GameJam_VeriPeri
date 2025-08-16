@@ -28,7 +28,7 @@ public class Hook : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         // --- LineRenderer 컴포넌트 찾아오기 추가 ---
-        lineRenderer = GetComponent<LineRenderer>(); 
+        lineRenderer = GetComponentInChildren<LineRenderer>(); 
         // -----------------------------------------
         
         // playerTransform을 자동으로 찾는 로직은 그대로 유지
@@ -62,7 +62,9 @@ public class Hook : MonoBehaviour
         if (playerTransform != null && lineRenderer != null && lineRenderer.enabled)
         {
             lineRenderer.SetPosition(0, playerTransform.position); // 시작점: 플레이어
-            lineRenderer.SetPosition(1, transform.position);       // 끝점: 나(갈고리)
+            // 끝점: 갈고리 위치에서 플레이어 방향으로 0.4f 만큼 이동한 지점
+            Vector3 endPoint = Vector3.MoveTowards(transform.position, playerTransform.position, 0f);
+            lineRenderer.SetPosition(1, endPoint);
         }
         // -------------------------
 
