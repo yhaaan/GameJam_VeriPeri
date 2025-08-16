@@ -8,5 +8,7 @@ public class TestScene : BaseScene
     protected override void Init()
     {
         base.Init();
+
+        Instantiate(Managers.Effect.GetEffect("OrbBlue"));
     }
 }

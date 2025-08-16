@@ -80,3 +80,8 @@ public enum RandomBoxEffectColorBall
     IncreaseMaxBall50,
     ReGenerateHalfBalls,
 }
+
+public enum EffectType
+{
+    Orb
+}

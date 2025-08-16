@@ -88,9 +88,9 @@ public class Pool
     public void Push(Poolable p)
     {
         if (p == null) return;
-        p.gameObject.SetActive(false);
         p.transform.SetParent(root);
         p.IsUsing = false;
+        p.gameObject.SetActive(false);
         poolQueue.Enqueue(p);
     }
     public Poolable Pop(Transform parent)
