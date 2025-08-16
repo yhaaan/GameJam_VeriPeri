@@ -35,6 +35,7 @@ public class ScoreSystem : MonoBehaviour
         ExperienceScore = 0;
         BlackScore = 0;
         OrbsCollected = 0;
+        blackScoreMul = blackScoreMul * FortuneEffectApplier.Instance.BlackScoreMultiplier;
         OnScoresChanged?.Invoke(ExperienceScore, BlackScore);
         OnScoreChanged?.Invoke(ExperienceScore);
     }
@@ -58,6 +59,7 @@ public class ScoreSystem : MonoBehaviour
         ExperienceScore = Mathf.Max(0, ExperienceScore + add);
         if (colorType == ColorType.Black)
         {
+            // 블랙 점수도 크기 테이블(scoreBySize)을 그대로 활용
             int blackAdd = Mathf.RoundToInt(add * Mathf.Max(0f, blackScoreMul));
             BlackScore = Mathf.Max(0, BlackScore + blackAdd);
         }

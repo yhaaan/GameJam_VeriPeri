@@ -14,13 +14,13 @@ public class BattlePlayerData
 
     public BattlePlayerData()
     {
-        attack = 0.5f;
-        attackRate = 1.0f;
-        attackRange = 3.0f;
-        speed = 3.0f;
-        skillAttack = 1.0f; 
-        skillRange = 5.0f; 
-        skillUsbCount = 1;
+        attack = 0.5f + FortuneEffectApplier.Instance.PlayerAllBaseStatsPlusValue;
+        attackRate = 1.0f + FortuneEffectApplier.Instance.PlayerAllBaseStatsPlusValue;
+        attackRange = 3.0f + FortuneEffectApplier.Instance.PlayerAllBaseStatsPlusValue;
+        speed = 3.0f + FortuneEffectApplier.Instance.PlayerAllBaseStatsPlusValue;
+        skillAttack = 1.0f + FortuneEffectApplier.Instance.PlayerAllBaseStatsPlusValue;
+        skillRange = 5.0f + FortuneEffectApplier.Instance.PlayerAllBaseStatsPlusValue;
+        skillUsbCount = FortuneEffectApplier.Instance.InitialUSBCount + FortuneEffectApplier.Instance.PlayerAllBaseStatsPlusValue;
         RExp = 0.0f;
         GExp = 0.0f;
         BExp = 0.0f;

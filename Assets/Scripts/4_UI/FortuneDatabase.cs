@@ -35,8 +35,8 @@ public class FortuneDatabase
             new FortuneData { title = "Thread.Spawn(Marble, +100)", description = "멀티스레드 실행. 최대 구슬 생성량 +100.", type = FortuneDataType.MaxOrbsPlus, scale = 100f, colorHex = "#FF6DC7" },
             // Double Command — RGB 데이터 전송 최적화. 획득 R,G,B 값 ×2.
             new FortuneData { title = "Double Command", description = "RGB 데이터 전송 최적화. 획득 R,G,B 값 ×2.", type = FortuneDataType.RGBAllGainMultiplier, scale = 2f, colorHex = "#7B46FF" },
-            // System Restore Point — 긴급 복구 모듈 활성화. 게임 중 1회 RGB 값 초기화 가능 (점수 유지).
-            new FortuneData { title = "System Restore Point", description = "긴급 복구 모듈 활성화. 게임 중 1회 RGB 값 초기화 가능 (점수 유지).", type = FortuneDataType.OneTimeRGBResetUnlock, scale = 1f, colorHex = "#2CFF84" },
+            // // System Restore Point — 긴급 복구 모듈 활성화. 게임 중 1회 RGB 값 초기화 가능 (점수 유지).
+            // new FortuneData { title = "System Restore Point", description = "긴급 복구 모듈 활성화. 게임 중 1회 RGB 값 초기화 가능 (점수 유지).", type = FortuneDataType.OneTimeRGBResetUnlock, scale = 1f, colorHex = "#2CFF84" },
         };
     }
 }
