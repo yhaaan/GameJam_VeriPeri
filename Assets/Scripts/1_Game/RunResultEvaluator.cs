@@ -42,6 +42,7 @@ public class RunResultEvaluator : MonoBehaviour
 
         grade = grd;
         _lastR = r; _lastG = g; _lastB = b; _lastFinal = finalTotal;
+        TryCreateMemoryFromLast();
         Debug.Log($"RunResult: Grade={grade}, Bonus={bonus}, Exp={scoreSystem.ExperienceScore}, Black={scoreSystem.BlackScore}, Final={finalTotal}");
         return bonus;
     }
@@ -57,7 +58,9 @@ public class RunResultEvaluator : MonoBehaviour
             return false;
         }
         float prob = GetMemoryProbability(grade);
+        Debug.Log("추억구슬 생성 로직");
         if (Random.value >= prob) return false;
+        Debug.Log($"추억구슬 생성 성공: R={_lastR}, G={_lastG}, B={_lastB}, Final={_lastFinal}");
         MemoryRepository.Add(_lastR, _lastG, _lastB, _lastFinal);
         return true;
     }
