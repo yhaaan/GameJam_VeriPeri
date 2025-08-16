@@ -125,11 +125,11 @@ public partial class RGBSystem : MonoBehaviour
         float factor = 0;
         switch(size)
         {
-            case 1: factor = .4f/1000; break;
-            case 2: factor = .8f/1000; break;
-            case 3: factor = 1f/1000; break;
-            case 4: factor = 2f/1000; break;
-            case 5: factor = 5f/1000; break;
+            case 1: factor = .4f/10; break;
+            case 2: factor = .8f/10; break;
+            case 3: factor = 1f/10; break;
+            case 4: factor = 2f/10; break;
+            case 5: factor = 5f/10; break;
         }
         float dR = c.r * 255 * factor * redGainMul;
         float dG = c.g * 255 * factor * greenGainMul;

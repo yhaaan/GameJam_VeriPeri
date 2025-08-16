@@ -24,6 +24,7 @@ public class ColorBall : MonoBehaviour
         color = c;
         GetComponent<SpriteRenderer>().color = color;
         this.size = size;
+        transform.localScale = Mathf.Sqrt(size) * Vector3.one;
 
         // initialize HP
         // for temporary
