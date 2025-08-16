@@ -24,8 +24,8 @@ public class BattleScene: BaseScene
         RGBSystem rgb = gameObject.GetOrAddComponent<RGBSystem>();
         Managers.Battle.RGB = rgb;
 
-        gameObject.GetOrAddComponent<GradeSystem>();
-        gameObject.GetOrAddComponent<MemoryRepository>();
+        // gameObject.GetOrAddComponent<GradeSystem>();
+        // gameObject.GetOrAddComponent<MemoryRepository>();
         Managers.Battle.eval = gameObject.GetOrAddComponent<RunResultEvaluator>();
 
         // Ball spawner
