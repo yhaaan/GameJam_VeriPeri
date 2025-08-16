@@ -14,7 +14,7 @@ public class BattleSceneUI : UIScene
     WaitForSeconds wait1 = new (1f);
     public override void Init()
     {
-        remainTime = 5 * 60; // 5 minutes in seconds
+        remainTime = 5 * 1; // 5 minutes in seconds
         slider[0].fillAmount = 0;
         slider[1].fillAmount = 0;
         slider[2].fillAmount = 0;

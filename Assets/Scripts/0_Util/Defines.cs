@@ -58,10 +58,11 @@ public enum RandomBoxEffectPlayer
     Damage,
     AttackRate,
     SkillDamage,
-    SkillRate,
     ResetR,
     ResetG,
     ResetB,
+    IncreaseAttackRange,
+    IncreaseSkillRange,
 }
 
 public enum RandomBoxEffectColorBall
