@@ -33,11 +33,10 @@ public class BattleKillEnemy : GameEvent
     {
         Color c = deadBall.color;
         string id = JudgeClosestColorID(c);
-        Managers.Effect.ShowEffect(id,deadBall.transform.position,1f);
+        //Managers.Effect.ShowEffect(id,deadBall.transform.position,1f);
+
         // Logic for when an enemy is killed
-//        Managers.Battle.ExpScore += deadBall.size;
         Managers.Battle.Score.AddExperience(deadBall.cType, deadBall.size);
-//        Managers.Battle.RGB.AddColorRGB((int)(deadBall.color.r*255), (int)(deadBall.color.g*255), (int)(deadBall.color.b*255));
         Managers.Battle.RGB.AddColor(deadBall.color,deadBall.size);
         Managers.Battle.battlePlayerData.AddColorExp(deadBall);
         (Managers.Battle.events[EventType.BattleSpawnRandomBox] as BattleSpawnRandomBox).position = deadBall.transform.position;
