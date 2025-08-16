@@ -13,6 +13,8 @@ public class FortuneData
     [TextArea(2, 5)] public string description; // 설명
     public float scale = 1f;
     public FortuneDataType type;
+    [Tooltip("카드 표시 색(예: #FFDF7D). TMP <color>에 사용")]
+    public string colorHex = "#FFFFFF";
 }
 
 public enum FortuneDataType
