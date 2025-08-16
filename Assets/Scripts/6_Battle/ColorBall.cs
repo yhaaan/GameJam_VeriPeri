@@ -70,6 +70,7 @@ public class ColorBall : MonoBehaviour
     public void ApplyDamage(float damage)
     {
         Debug.Log("Damaged! : "+ damage + " Hp: " + HP);
+        Instantiate(Resources.Load<GameObject>("Prefabs/Battle/hit"), transform.position, Quaternion.identity);
         HP -= damage;
         filledImage.fillAmount = HP / maxHP;
         CheckBallDeath();
