@@ -4,11 +4,11 @@ using UnityEngine;
 /// <summary>
 /// 오늘의 운세 데이터베이스. 10개 내외의 FortuneData를 참조합니다.
 /// </summary>
-public class FortuneDatabase : MonoBehaviour
+public class FortuneDatabase
 {
     public List<FortuneData> items = new List<FortuneData>();
 
-    private void OnEnable()
+    public FortuneDatabase()
     {
         items = BuildDefaultCatalog();
     }

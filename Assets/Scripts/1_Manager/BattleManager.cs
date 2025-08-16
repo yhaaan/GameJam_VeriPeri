@@ -1,17 +1,27 @@
 using Cysharp.Threading.Tasks;
+using System.Collections.Generic;
 
 public class BattleManager : GameManager
 {
+    public BattlePlayerData battlePlayerData { get; set; }
+    public BallSpawner battleBallSpawner { get; set; }
     public bool isPlaying { get; set; }
     public int maxBallCount { get; set; } = 200;
-    public int ExpScore { get; set; }
+
+    public RGBSystem RGB {get;set;}
+    public ScoreSystem Score { get; set; }
 
     public override void Init()
     {
-        ExpScore = 0;
+        battlePlayerData = new BattlePlayerData();
+        RGB = null;
+        Score = null;
+        isPlaying = false;
+        events = new Dictionary<EventType, GameEvent>();
         events.Add(EventType.BattleStart, new BattleStart());
         events.Add(EventType.BattleEnd, new BattleEnd());
         events.Add(EventType.BattleKillEnemy, new BattleKillEnemy());
+        events.Add(EventType.BattleSpawnRandomBox, new BattleSpawnRandomBox());
         maxBallCount = 200; // Initial value, can be set dynamically
         BattleGrowth(300, 50).Forget();
         BattleGrowth(600, 50).Forget();
@@ -19,7 +29,7 @@ public class BattleManager : GameManager
     async UniTaskVoid BattleGrowth(int scoreThres, int addingValue)
     {
         await UniTask.WaitUntil(() => isPlaying); // delay for the game to start
-        await UniTask.WaitUntil(() => ExpScore >= scoreThres || !isPlaying);
+        await UniTask.WaitUntil(() => Score.ExperienceScore >= scoreThres || !isPlaying);
         maxBallCount += addingValue;
     }
 }

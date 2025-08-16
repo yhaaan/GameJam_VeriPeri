@@ -80,6 +80,7 @@ public class Pool
     {
         if (p == null) return;
         p.gameObject.SetActive(false);
+        p.transform.SetParent(root);
         p.IsUsing = false;
         poolQueue.Enqueue(p);
     }

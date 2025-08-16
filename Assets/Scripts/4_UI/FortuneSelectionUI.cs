@@ -9,8 +9,6 @@ using UnityEngine.UI;
 /// </summary>
 public class FortuneSelectionUI : MonoBehaviour
 {
-    [Header("Data")]
-    public FortuneDatabase database;
     [Tooltip("한 번에 보여줄 카드 수")] public int displayCount = 4;
 
     [Header("UI Refs")]
@@ -64,9 +62,8 @@ public class FortuneSelectionUI : MonoBehaviour
         }
 
         // 후보 고르기
-        var list = new List<FortuneData>();
-        if (database && database.items != null)
-            list.AddRange(database.items);
+        var list = FortuneDatabase.BuildDefaultCatalog();
+
         Shuffle(list);
         _current = list.GetRange(0, Mathf.Min(displayCount, list.Count));
 
