@@ -1,6 +1,3 @@
-using System.Data;
-using System.Resources;
-using UnityEditor.Build.Content;
 using UnityEngine;
 
 public class Managers : MonoBehaviour
