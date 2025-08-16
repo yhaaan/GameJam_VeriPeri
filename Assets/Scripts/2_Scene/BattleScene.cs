@@ -8,6 +8,8 @@ public class BattleScene: BaseScene
         base.Init();
         sceneType = SceneType.BattleScene;
 
+        Managers.Pool.Clear();
+        Managers.UI.ClearPopupStack();
         Managers.Battle.Init();
         Managers.Battle.events[EventType.BattleStart].ExecuteEvent();
 

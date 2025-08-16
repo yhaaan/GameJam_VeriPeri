@@ -643,7 +643,7 @@ AudioListener:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1969478170}
-  m_Enabled: 1
+  m_Enabled: 0
 --- !u!20 &1969478173
 Camera:
   m_ObjectHideFlags: 0
@@ -778,3 +778,4 @@ SceneRoots:
   - {fileID: 2007365856}
   - {fileID: 1440791328}
   - {fileID: 558893338}
+  - {fileID: 1969478174}

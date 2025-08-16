@@ -19,7 +19,13 @@ public class ColorBall : MonoBehaviour
 
         // initialize HP
         // for temporary
-        maxHP = size * 10f; // Example: max HP is 10 times the size
+        maxHP = 
+            size == 1? 1:
+            size == 2? 2:
+            size == 3? 3:
+            size == 4? 8:
+            size == 5? 10:
+            1; // Example: max HP is 10 times the size
         HP = maxHP;
     }
     private void OnDisable()

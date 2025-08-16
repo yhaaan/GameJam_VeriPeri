@@ -42,10 +42,11 @@ public class BallSpawner : MonoBehaviour
 
     IEnumerator SpawnBalls()
     {
-        while(Managers.Battle.isPlaying)
+        while(Managers.Battle.isPlaying && spawnTr.gameObject.activeSelf)
         {
             while(spawnTr.childCount < Managers.Battle.maxBallCount)
             {
+                if (!spawnTr.gameObject.activeSelf) yield break;
                 // calculate index for determination of size and color
                 int size = 0;
                 int Idx = 0;
