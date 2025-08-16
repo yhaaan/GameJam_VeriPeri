@@ -41,6 +41,7 @@ public class ColorBall : MonoBehaviour
     {
         HP = maxHP;
         filledImage.fillAmount = 1f;
+        filledImage.gameObject.SetActive(false);
         StopAllCoroutines();
     }
 

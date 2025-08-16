@@ -176,7 +176,7 @@ public class BallSpawner : MonoBehaviour
                 };
                 //float size = Random.Range(1, 6);
                 overlaps = Physics2D.OverlapCircleAll(
-                    pos, fixedSize / Mathf.Sqrt(2f), 
+                    pos, fixedSize * Mathf.Sqrt(2f), 
                     LayerMask.GetMask(nameof(Layers.Building)) + 
                     LayerMask.GetMask(nameof(Layers.Ball)) +
                     LayerMask.GetMask(nameof(Layers.Boundary))
