@@ -5,7 +5,8 @@ using UnityEngine;
 public class UISlotRandomBox : UISlot
 {
     [SerializeField] TextMeshProUGUI titleTxt;
-    [SerializeField] TextMeshProUGUI descTxt;
+    [SerializeField] TextMeshProUGUI descTxt1;
+    [SerializeField] TextMeshProUGUI desxTxt2;
 
     public TableRandomBox table;
     GameObject boxPref;
@@ -18,7 +19,7 @@ public class UISlotRandomBox : UISlot
             return;
         }
         titleTxt.text = string.Format("적용 대상: {0}", Enum.GetName(typeof(RandomBoxTarget),table.target));
-        descTxt.text = table.description;
+        descTxt1.text = table.description;
 //        string description = table.effectPlayer == RandomBoxEffectPlayer.None ?
 //            Enum.GetName(typeof(RandomBoxEffectColorBall), table.effectBall) :
 //            Enum.GetName(typeof(RandomBoxEffectPlayer), table.effectPlayer);

@@ -12,7 +12,7 @@ public class BattleScene: BaseScene
         Managers.Battle.events[EventType.BattleStart].ExecuteEvent();
 
         // map
-        GameObject mapGO = Instantiate(Resources.Load<GameObject>("Prefabs/Battle/MapTemp"), Vector3.zero, Quaternion.identity);
+        GameObject mapGO = Instantiate(Resources.Load<GameObject>("Prefabs/Battle/HexaMap"), Vector3.zero, Quaternion.identity);
         MapCreator mapCreator = mapGO.GetComponent<MapCreator>();
         mapCreator.Init();
 
@@ -31,7 +31,7 @@ public class BattleScene: BaseScene
         // Ball spawner
         GameObject spawnerGO = Object.Instantiate(Resources.Load<GameObject>("Prefabs/Battle/BallSpawner"), Vector3.zero, Quaternion.identity);
         BallSpawner spawner = spawnerGO.GetComponent<BallSpawner>();
-        spawner.Init(mapGO.GetComponent<SpriteRenderer>());
+        spawner.Init(mapGO.FindChild<SpriteRenderer>("BG"));
 
         // UI
         Managers.UI.ShowSceneUI<BattleSceneUI>().Init();
