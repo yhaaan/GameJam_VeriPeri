@@ -35,5 +35,8 @@ public class BattleScene: BaseScene
 
         // UI
         Managers.UI.ShowSceneUI<BattleSceneUI>().Init();
+
+        // 운세 효과 적용
+        FortuneEffectApplier.Instance.ApplyFromContext();
     }
 }

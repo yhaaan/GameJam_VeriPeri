@@ -37,6 +37,13 @@ public partial class RGBSystem : MonoBehaviour
     private bool _perfectReached;
     private readonly Stack<Vector3> _history = new Stack<Vector3>(); // RGB 기록 스택(직전 기록 되돌리기)
 
+    void Start()
+    {
+        redGainMul = FortuneEffectApplier.Instance.RedGainMultiplier;
+        greenGainMul = FortuneEffectApplier.Instance.GreenGainMultiplier;
+        blueGainMul = FortuneEffectApplier.Instance.BlueGainMultiplier;
+    }
+
     /// <summary>
     /// 특정 색 타입과 강도(0~255)를 입력받아 해당 채널을 255를 향해 증가시킵니다.
     /// 강도가 높을수록 더 많이 증가합니다.
@@ -124,9 +131,9 @@ public partial class RGBSystem : MonoBehaviour
             case 4: factor = 2f/1000; break;
             case 5: factor = 5f/1000; break;
         }
-        float dR = c.r * 255 * factor;
-        float dG = c.g * 255 * factor;
-        float dB = c.b * 255 * factor;
+        float dR = c.r * 255 * factor * redGainMul;
+        float dG = c.g * 255 * factor * greenGainMul;
+        float dB = c.b * 255 * factor * blueGainMul;
         PushHistory();
         R += dR;
         G += dG;
