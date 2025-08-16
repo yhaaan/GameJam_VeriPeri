@@ -34,17 +34,6 @@ public class PlayerHook : MonoBehaviour
 
     private void Update()
     {
-
-        if (Input.GetKeyDown(KeyCode.K))
-        {
-            bm.battlePlayerData.GiveBuff(RandomBoxEffectPlayer.SkillDamage);
-        }
-        if (Input.GetKeyDown(KeyCode.L))
-        {
-            bm.battlePlayerData.GiveBuff(RandomBoxEffectPlayer.NumberOfUSB);
-        }
-        
-        
         // 매 프레임 파괴된(null이 된) 갈고리를 리스트에서 자동으로 제거
         activeHooks.RemoveAll(hook => hook == null);
 
