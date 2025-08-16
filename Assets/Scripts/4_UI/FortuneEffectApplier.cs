@@ -30,7 +30,7 @@ public class FortuneEffectApplier : Singleton<FortuneEffectApplier>
         BlueGainMultiplier = 1f;
         BlackScoreMultiplier = 1f;
         PlayerAllBaseStatsPlusValue = 0;
-        InitialUSBCount = 0;
+        InitialUSBCount = 1;
         MaxBallPlus = 0;
         OneTimeRGBResetUnlocked = false;
     }
@@ -51,27 +51,21 @@ public class FortuneEffectApplier : Singleton<FortuneEffectApplier>
                 break;
             case FortuneDataType.RGBRedGainMultiplier:
                 RedGainMultiplier = Mathf.Max(0f, scale);
-                foreach (var rgb in FindObjectsOfType<RGBSystem>()) rgb.redGainMul = RedGainMultiplier;
                 break;
             case FortuneDataType.RGBGreenGainMultiplier:
                 GreenGainMultiplier = Mathf.Max(0f, scale);
-                foreach (var rgb in FindObjectsOfType<RGBSystem>()) rgb.greenGainMul = GreenGainMultiplier;
                 break;
             case FortuneDataType.RGBBlueGainMultiplier:
                 BlueGainMultiplier = Mathf.Max(0f, scale);
-                foreach (var rgb in FindObjectsOfType<RGBSystem>()) rgb.blueGainMul = BlueGainMultiplier;
                 break;
             case FortuneDataType.BlackScoreMultiplier:
                 BlackScoreMultiplier = Mathf.Max(0f, scale);
-                foreach (var score in FindObjectsOfType<ScoreSystem>()) score.blackScoreMul = BlackScoreMultiplier;
                 break;
             case FortuneDataType.PlayerAllBaseStatsPlus:
                 PlayerAllBaseStatsPlusValue = Mathf.RoundToInt(scale);
-                foreach (var stats in FindObjectsOfType<PlayerStats>()) stats.ApplyAllBasePlus(PlayerAllBaseStatsPlusValue);
                 break;
             case FortuneDataType.InitialUSBCount:
                 InitialUSBCount = Mathf.RoundToInt(scale);
-                USBInventory.Ensure().SetInitial(InitialUSBCount);
                 break;
             case FortuneDataType.MaxOrbsPlus:
                 MaxBallPlus = Mathf.RoundToInt(scale);
@@ -80,17 +74,11 @@ public class FortuneEffectApplier : Singleton<FortuneEffectApplier>
                 RedGainMultiplier = Mathf.Max(0f, scale);
                 GreenGainMultiplier = Mathf.Max(0f, scale);
                 BlueGainMultiplier = Mathf.Max(0f, scale);
-                foreach (var rgb in FindObjectsOfType<RGBSystem>())
-                {
-                    rgb.redGainMul = RedGainMultiplier;
-                    rgb.greenGainMul = GreenGainMultiplier;
-                    rgb.blueGainMul = BlueGainMultiplier;
-                }
                 break;
-            case FortuneDataType.OneTimeRGBResetUnlock:
-                OneTimeRGBResetUnlocked = true;
-                OneTimeRGBReset.Enable();
-                break;
+            // case FortuneDataType.OneTimeRGBResetUnlock:
+            //     OneTimeRGBResetUnlocked = true;
+            //     OneTimeRGBReset.Enable();
+            //     break;
         }
     }
 }

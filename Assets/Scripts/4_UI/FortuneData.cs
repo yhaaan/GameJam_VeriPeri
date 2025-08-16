@@ -38,5 +38,5 @@ public enum FortuneDataType
     // 9 묻고 떠블로 가! 얻는 R,G,B 값 2배!
     [InspectorName("RGB 전체 획득 배수")] RGBAllGainMultiplier,
     // 10 고민하지 말고 ㄱ 게임 중 한 번 RGB 값 초기화 가능
-    [InspectorName("1회 RGB 초기화 해금")] OneTimeRGBResetUnlock,
+    // [InspectorName("1회 RGB 초기화 해금")] OneTimeRGBResetUnlock,
 }
