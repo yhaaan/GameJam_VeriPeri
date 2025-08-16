@@ -45,13 +45,22 @@ public class PlayerHook : MonoBehaviour
             Vector2 direction = (mousePosition - (Vector2)transform.position).normalized;
             Vector2 targetPosition = (Vector2)transform.position + direction * maxDistance;
 
-            GameObject newHook = Instantiate(hookPrefab, transform.position, Quaternion.identity);
+            // --- 추가된 각도 계산 로직 ---
+            // 1. 발사 방향(direction)으로부터 각도를 계산합니다 (단위: 디그리).
+            float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+        
+            // 2. 스프라이트가 위(↑)를 향하므로 90도를 빼서 방향을 보정합니다.
+            Quaternion rotation = Quaternion.Euler(0, 0, angle - 90f);
+            // -------------------------
+
+            // 3. Instantiate 시 계산된 회전값(rotation)을 적용합니다.
+            GameObject newHook = Instantiate(hookPrefab, transform.position, rotation);
 
             // 생성된 Hook에 필요한 정보를 전달
             newHook.GetComponent<Hook>().Fire(transform, targetPosition, travelTime, stuckDuration);
             // Hook의 부모를 prefabBox로 설정하여 관리
             newHook.transform.SetParent(prefabBox.transform);
-            
+        
             // 활성화된 갈고리 리스트에 새로 생성된 갈고리를 추가
             activeHooks.Add(newHook);
         }
