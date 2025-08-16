@@ -6,8 +6,7 @@ public class PlayerAttack : MonoBehaviour
 {
     [Header("공격 설정")]
     private GameObject bulletPrefab; // 위에서 만든 Bullet 프리팹을 연결
-    public float attackRange = 8f;  // 공격 사거리
-    public float fireRate = 1f;     // 공격 속도 (1초에 1번 발사)
+    private BattleManager bm;
 
     private float fireTimer = 0f; // 다음 발사까지의 시간을 추적하는 타이머
     private GameObject bulletBox;
@@ -20,6 +19,11 @@ public class PlayerAttack : MonoBehaviour
         playerHook = GetComponentInChildren<PlayerHook>();
     }
 
+    private void Start()
+    {
+        bm = Managers.Battle;
+    }
+
     private void Update()
     {
         // 타이머 감소
@@ -29,7 +33,7 @@ public class PlayerAttack : MonoBehaviour
         if (fireTimer <= 0f)
         {
             // 공격 후 타이머를 다시 공격 속도만큼으로 초기화
-            fireTimer = fireRate;
+            fireTimer = 1/bm.battlePlayerData.attackRate;
             
             // 주변의 적을 찾아 공격하는 함수 호출
             FindAndShootAtClosestEnemy();
@@ -42,7 +46,7 @@ public class PlayerAttack : MonoBehaviour
         if(playerHook.ActiveHooks.Count > 0) return;// usb가 활성화면 작동 안함
         
         // 1. 공격 범위 내의 모든 ColorBall 태그를 가진 적을 찾음
-        Collider2D[] enemiesInRange = Physics2D.OverlapCircleAll(transform.position, attackRange)
+        Collider2D[] enemiesInRange = Physics2D.OverlapCircleAll(transform.position, bm.battlePlayerData.attackRange)
                                               .Where(c => c.CompareTag("ColorBall"))
                                               .ToArray();
         
@@ -78,6 +82,6 @@ public class PlayerAttack : MonoBehaviour
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position, attackRange);
+        Gizmos.DrawWireSphere(transform.position, bm.battlePlayerData.attackRange);
     }
 }
