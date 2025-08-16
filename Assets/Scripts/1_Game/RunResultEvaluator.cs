@@ -9,8 +9,9 @@ public class RunResultEvaluator : MonoBehaviour
     public ScoreSystem scoreSystem;
     public RGBSystem rgbSystem;
     public GradeSystem gradeSystem;
-    public MemoryRepository memoryRepository;
     public MemoryGrade grade;
+
+    private int _lastR, _lastG, _lastB, _lastFinal;
 
     [ContextMenu("Evaluate Now")]
     public int EvaluateNow()
@@ -18,40 +19,59 @@ public class RunResultEvaluator : MonoBehaviour
         if (!scoreSystem) scoreSystem = FindObjectOfType<ScoreSystem>();
         if (!rgbSystem) rgbSystem = FindObjectOfType<RGBSystem>();
         if (!gradeSystem) gradeSystem = FindObjectOfType<GradeSystem>();
-        if (!memoryRepository) memoryRepository = FindObjectOfType<MemoryRepository>();
 
-        if (!scoreSystem || !rgbSystem || !gradeSystem || !memoryRepository)
+        if (!scoreSystem || !rgbSystem || !gradeSystem)
         {
             Debug.LogWarning("Evaluator: 필요한 시스템이 없습니다.");
             return 0;
         }
 
-        // 경험 점수 미달 체크(실패 처리 지점은 게임 규칙에 맞춰 확장)
         if (scoreSystem.ExperienceScore < 1000)
         {
             Debug.Log("게임 실패: 경험 점수 미달");
             return 0;
         }
 
-        // 우선 등급 없이 경험 점수만으로 총점 시작
-        int preliminaryTotal = scoreSystem.ExperienceScore;
+        int prelim = scoreSystem.ExperienceScore;
+        int r = Mathf.RoundToInt(Mathf.Clamp(rgbSystem.R, 0, 255));
+        int g = Mathf.RoundToInt(Mathf.Clamp(rgbSystem.G, 0, 255));
+        int b = Mathf.RoundToInt(Mathf.Clamp(rgbSystem.B, 0, 255));
+        var grd = gradeSystem.EvaluateGrade(r, g, b, scoreSystem.BlackScore, prelim);
+        int bonus = gradeSystem.GetBonus(grd);
+        int finalTotal = prelim + bonus;
 
-        // 등급 계산(README 정책)
-        var grade = gradeSystem.EvaluateGrade(
-            (int)Mathf.Clamp(rgbSystem.R,0,255),
-            (int)Mathf.Clamp(rgbSystem.G,0,255),
-            (int)Mathf.Clamp(rgbSystem.B,0,255),
-            scoreSystem.BlackScore, preliminaryTotal);
-        int bonus = gradeSystem.GetBonus(grade);
-
-        int finalTotal = preliminaryTotal + bonus;
-
-        // 결과 저장(기억 보관소)
-        var data = GameContext.Instance ? GameContext.Instance.selectedFortune : null;
-        var record = memoryRepository.Add(grade, data);
-
-        Debug.Log($"RunResult: Grade={grade}, Bonus={bonus}, Exp={scoreSystem.ExperienceScore}, Black={scoreSystem.BlackScore}, Final={finalTotal}, MemoryId={record.id}");
-        this.grade = grade;
+        grade = grd;
+        _lastR = r; _lastG = g; _lastB = b; _lastFinal = finalTotal;
+        Debug.Log($"RunResult: Grade={grade}, Bonus={bonus}, Exp={scoreSystem.ExperienceScore}, Black={scoreSystem.BlackScore}, Final={finalTotal}");
         return bonus;
+    }
+
+    /// <summary>
+    /// 등급별 확률로 추억구슬을 생성(PlayerPrefs 저장) 시도
+    /// </summary>
+    public bool TryCreateMemoryFromLast()
+    {
+        if (_lastFinal <= 0)
+        {
+            Debug.LogWarning("TryCreateMemoryFromLast: 먼저 EvaluateNow를 호출하세요.");
+            return false;
+        }
+        float prob = GetMemoryProbability(grade);
+        if (Random.value >= prob) return false;
+        MemoryRepository.Add(_lastR, _lastG, _lastB, _lastFinal);
+        return true;
+    }
+
+    private float GetMemoryProbability(MemoryGrade g)
+    {
+        // 기본 확률 맵(README 정책에 맞게 조정 가능)
+        return g switch
+        {
+            MemoryGrade.SSS => 1.0f,
+            MemoryGrade.SS  => 0.8f,
+            MemoryGrade.S   => 0.6f,
+            MemoryGrade.A   => 0.4f,
+            _               => 0.25f,
+        };
     }
 }

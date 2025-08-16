@@ -11,9 +11,17 @@ public class UIManager
 
     public Canvas FindCanvas()
     {
-        // firstly search canvas in the scene
         if (canvas == null)
-            canvas = Object.FindFirstObjectByType<Canvas>();
+        {
+            foreach (var item in Object.FindObjectsOfType<Canvas>())
+            {
+                if (item.transform.parent == null)
+                {
+                    canvas = item;
+                    break;
+                }
+            }
+        }
         // secondly instantiate canvas from resources
         if (canvas == null)
             canvas = Object.Instantiate(Resources.Load<GameObject>("Prefabs/UI/Canvas")).GetComponent<Canvas>();

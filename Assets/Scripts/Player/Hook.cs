@@ -64,8 +64,8 @@ public class Hook : MonoBehaviour
 
     private void Update()
     {
-        // --- 선 그리기 로직 추가 ---
-        // playerTransform이 있고 lineRenderer가 활성화 상태일 때만 선을 그림
+        
+        
         if (playerTransform != null && lineRenderer != null && lineRenderer.enabled)
         {
             lineRenderer.SetPosition(0, playerTransform.position); // 시작점: 플레이어
@@ -92,7 +92,7 @@ public class Hook : MonoBehaviour
     
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (isReturning || isStuck || other.CompareTag("Player"))
+        if (isReturning || isStuck || other.CompareTag("Player") || other.CompareTag("Building"))
         {
             return;
         }
@@ -142,47 +142,53 @@ public class Hook : MonoBehaviour
         }
     }
 
-    private void StickToEnemy(Transform enemy)
+    // StickToEnemy는 이제 ColorBall 컴포넌트를 직접 넘겨줍니다.
+    private void StickToEnemy(Transform enemyTransform)
     {
         isStuck = true;
         rb.isKinematic = true;
         rb.velocity = Vector2.zero;
-        transform.SetParent(enemy);
-        StartCoroutine(StuckTimer(enemy.GetComponent<ColorBall>()));
+        transform.SetParent(enemyTransform);
+
+        ColorBall enemyComponent = enemyTransform.GetComponent<ColorBall>();
+        if (enemyComponent != null)
+        {
+            StartCoroutine(StuckTimer(enemyComponent));
+        }
+        else
+        {
+            // 예외 처리: ColorBall 스크립트가 없다면 그냥 복귀
+            StartReturning();
+        }   
     }
 
     private IEnumerator StuckTimer(ColorBall enemy)
     {
-        // 적의 데미지 처리 스크립트를 가져옵니다. (여기서는 ColorBall.cs로 가정)
-        // 지속 시간 동안 반복할 타이머
         float elapsedTime = 0f;
-        float damageInterval = 0.25f; // 데미지를 주는 주기
+        float damageInterval = 0.25f;
 
-        // stuckDuration 시간 동안 루프를 반복
         while (elapsedTime < stuckDuration)
         {
-            // skilldamage의 1/4 만큼 데미지를 줌
-            enemy.ApplyDamage(skilldamage*damageInterval);
-            if (enemy.GetHPStatus() || enemy == null)
-            {
-                transform.SetParent(null);
-                isStuck = false;
-                StartReturning();
-                yield break; // 적이 죽거나 null이 되면 루프 종료
-            }
+            // 적이 살아있다면 데미지를 줍니다.
+            enemy.ApplyDamage(skilldamage * damageInterval);
+
             // 0.25초 동안 대기
             yield return new WaitForSeconds(damageInterval);
+
             // 경과 시간에 주기를 더함
             elapsedTime += damageInterval;
         }
-        // 루프가 끝나면 원래 로직 수행
+
+        // 루프가 정상적으로(시간이 다 되어서) 끝나면 원래 로직 수행
         transform.SetParent(null);
         isStuck = false;
         StartReturning();
     }
 
-    private void StartReturning()
+    public void StartReturning()
     {
+        transform.SetParent(null);
+        isStuck = false;
         isReturning = true;
         rb.isKinematic = false;
         rb.velocity = Vector2.zero;

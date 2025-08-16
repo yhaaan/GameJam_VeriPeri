@@ -58,10 +58,11 @@ public enum RandomBoxEffectPlayer
     Damage,
     AttackRate,
     SkillDamage,
-    SkillRate,
     ResetR,
     ResetG,
     ResetB,
+    IncreaseAttackRange,
+    IncreaseSkillRange,
 }
 
 public enum RandomBoxEffectColorBall
@@ -78,4 +79,9 @@ public enum RandomBoxEffectColorBall
     IncreaseMaxBall30,
     IncreaseMaxBall50,
     ReGenerateHalfBalls,
+}
+
+public enum EffectType
+{
+    Orb
 }

@@ -8,4 +8,19 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
+  - enabled: 1
+    path: Assets/Scenes/MainScene.unity
+    guid: ee86711dd65f64fcbb76325cdd526a7a
+  - enabled: 1
+    path: Assets/Scenes/MemoryScene.unity
+    guid: 068e67d10ae1f479da6ace0c6e7e1f8f
+  - enabled: 1
+    path: Assets/Scenes/MainScene_old.unity
+    guid: d461290d110b842a5972ef4a3e39bdd2
+  - enabled: 1
+    path: Assets/Scenes/FortuneScene.unity
+    guid: 6a1683be393964b049358e1852199ae2
+  - enabled: 1
+    path: Assets/Scenes/BattleScene.unity
+    guid: 39efdd656370c6847baaca4207e973ad
   m_configObjects: {}
