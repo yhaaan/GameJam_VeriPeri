@@ -8,8 +8,10 @@ public class UISlotRandomBox : UISlot
     [SerializeField] TextMeshProUGUI descTxt;
 
     public TableRandomBox table;
+    GameObject boxPref;
     public override void Init()
     {
+        boxPref = Resources.Load<GameObject>("Prefabs/Battle/RandomBox");
         if(table == null)
         {
             Debug.LogWarning("There's no table data on UISlotRandomBox");
@@ -26,6 +28,15 @@ public class UISlotRandomBox : UISlot
 
     public void OnBtnClick()
     {
-        Debug.Log("ButtonClicked");
+        if (table.target == RandomBoxTarget.Player)
+            Managers.Battle.battlePlayerData.GiveBuff(table.effectPlayer);
+        else if (table.target == RandomBoxTarget.ColorBall)
+            Managers.Battle.battleBallSpawner.UseRandomItemOnBallSpawner(table.effectBall);
+        else
+            return;
+
+        Managers.Pool.Push(Managers.UI.FindPopup<UIPopupSelectRandomBox>().box.gameObject);
+        Managers.UI.ClosePopupUI<UIPopupSelectRandomBox>();
+
     }
 }

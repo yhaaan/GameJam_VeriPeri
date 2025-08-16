@@ -4,12 +4,15 @@ using UnityEngine;
 
 public class BattleSpawnRandomBox : GameEvent
 {
+    GameObject boxPref;
     public Vector2 position;
     int[] spawnScoreCondition = {50,100,200,500,1000,1100, 1200,1500,2000};
     int[] grantBoxCount = { 1, 1, 1, 2, 3, 1, 1, 2, 3 };
     int currentAchievedIndex = -1;
     public BattleSpawnRandomBox()
     {
+        boxPref = Resources.Load<GameObject>("Prefabs/Battle/RandomBox");
+        Managers.Pool.CreatePool(boxPref);
         currentAchievedIndex = -1;
         evt += SpawnRandomBox;
     }
@@ -40,8 +43,9 @@ public class BattleSpawnRandomBox : GameEvent
                         CloseToExistingBox = true;
 
             } while (CloseToExistingBox);
-            GameObject box = GameObject.Instantiate(Resources.Load<GameObject>("Prefabs/Battle/RandomBox"), pos, Quaternion.identity);
-            box.GetComponent<RandomBox>().Init();
+            Managers.Pool.Pop(boxPref, null, pos).GetComponent<RandomBox>().Init();
+//            GameObject box = GameObject.Instantiate(Resources.Load<GameObject>("Prefabs/Battle/RandomBox"), pos, Quaternion.identity);
+//            box.GetComponent<RandomBox>().Init();
         }
 //        Debug.Log("Spawn random box at player position");
 //        Managers.Battle.SpawnRandomBox();
