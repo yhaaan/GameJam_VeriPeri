@@ -51,6 +51,7 @@ public class FortuneCardView : MonoBehaviour
         {
             selectButton.onClick.RemoveAllListeners();
             selectButton.onClick.AddListener(() => _onSelected?.Invoke(_data));
+            selectButton.onClick.AddListener(() => Managers.Sound.PlaySFX(nameof(SFX.SelectCard)));
         }
     }
 }

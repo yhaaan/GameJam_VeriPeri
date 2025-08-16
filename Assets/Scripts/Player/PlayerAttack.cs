@@ -74,6 +74,7 @@ public class PlayerAttack : MonoBehaviour
         
             bullet.transform.SetParent(bulletBox.transform);
             bullet.GetOrAddComponent<Bullet>().SetDirection(direction);
+            Managers.Sound.PlaySFX(nameof(SFX.NormalAttack));
         }
     }
 

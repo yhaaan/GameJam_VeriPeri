@@ -82,6 +82,7 @@ public class PlayerHook : MonoBehaviour
         
             // 활성화된 갈고리 리스트에 새로 생성된 갈고리를 추가
             activeHooks.Add(newHook);
+            Managers.Sound.PlaySFX(nameof(SFX.ThrowUSB));
         }
     }
 }

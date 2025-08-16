@@ -40,5 +40,7 @@ public class BattleScene: BaseScene
 
         // 운세 효과 적용
         FortuneEffectApplier.Instance.ApplyFromContext();
+
+        Managers.Sound.PlayBGM("BGM", true);
     }
 }

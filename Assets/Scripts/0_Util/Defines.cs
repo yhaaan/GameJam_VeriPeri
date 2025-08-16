@@ -85,3 +85,15 @@ public enum EffectType
 {
     Orb
 }
+
+public enum SFX
+{
+    None = 0,
+    ButtonEffect,
+    ConnectUSB,
+    NormalAttack,
+    SelectCard,
+    SpawnRandomBox,
+    ThrowUSB,
+
+}

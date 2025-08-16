@@ -7,30 +7,37 @@ public class UIPopupEndOfBattle : UIPopup
 {
     [SerializeField] TextMeshProUGUI titleTxt;
     [SerializeField] Image ballIcon;
-    [SerializeField] TextMeshProUGUI resultTxt;
+    [SerializeField] TextMeshProUGUI clearResultTxt;
+    [SerializeField] TextMeshProUGUI failResultTxt;
+    [SerializeField] GameObject ClearPanel;
+    [SerializeField] GameObject FailPanel;
     public override void Init()
     {
         int score = Managers.Battle.Score.ExperienceScore +
             Managers.Battle.eval.EvaluateNow();
         int[] ps = { 10, 30, 60, 80, 100 };
 
-        titleTxt.text = $"ÇÃ·¹ÀÌ ÃÑ Á¡¼ö: {score}";
+        titleTxt.text = $"í˜„ì¬ ì ìˆ˜: {score}";
         if(score > 1000)
         {
-            resultTxt.text =
-                $"µî±Ş: {Enum.GetName(typeof(MemoryGrade), Managers.Battle.eval.grade)}\n"+
+            ClearPanel.SetActive(true);
+            FailPanel.SetActive(false);
+            clearResultTxt.text =
+                $"ë“±ê¸‰: {Enum.GetName(typeof(MemoryGrade), Managers.Battle.eval.grade)}\n"+
                 $"R: {(int)(Managers.Battle.RGB.R * 255)}, G: {(int)(Managers.Battle.RGB.G)}, B: {(int)(Managers.Battle.RGB.B)}\n" +
-                $"Ãß¾ïÀÇ ±¸½½ ¾÷±×·¹ÀÌµå È®·ü: {ps[(int)Managers.Battle.eval.grade]}\n" +
-                "°á°ú´Â Ãß¾ïº¸°ü¼Ò¿¡¼­ È®ÀÎÇÏ¼¼¿ä";
+                $"ì¶”ì–µ êµ¬ìŠ¬ ì—…ê·¸ë ˆì´ë“œ í™•ë¥ : {ps[(int)Managers.Battle.eval.grade]}\n" +
+                "ê²°ê³¼ëŠ” ì¶”ì–µë³´ê´€ì†Œì—ì„œ í™•ì¸í•˜ì„¸ìš”";
         }
         else
         {
-            resultTxt.text = "±â¾ï±¸½½ ¸¸µé±â ½ÇÆĞ";
-            gameObject.FindChild<Image>("BallBG").gameObject.SetActive(false);
+            ClearPanel.SetActive(false);
+            FailPanel.SetActive(true);
+            failResultTxt.text = "ê¸°ì–µêµ¬ìŠ¬ ë§Œë“¤ê¸° ì‹¤íŒ¨";
         }
     }
     public void GoToMainBtn()
     {
+        Managers.Sound.PlayBGM("BGM", true);
         SceneManager.LoadScene("MainScene");
     }
 }

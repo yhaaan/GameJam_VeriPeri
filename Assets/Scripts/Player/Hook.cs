@@ -100,6 +100,7 @@ public class Hook : MonoBehaviour
         if (other.CompareTag("ColorBall"))
         {
             StickToEnemy(other.transform);
+            Managers.Sound.PlaySFX(nameof(SFX.ConnectUSB));
         }
         else
         {

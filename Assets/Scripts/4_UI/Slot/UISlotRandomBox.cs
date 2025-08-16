@@ -37,6 +37,7 @@ public class UISlotRandomBox : UISlot
         else
             return;
 
+        Managers.Sound.PlaySFX(nameof(SFX.SelectCard));
         Managers.Pool.Push(Managers.UI.FindPopup<UIPopupSelectRandomBox>().box.gameObject);
         Managers.UI.ClosePopupUI<UIPopupSelectRandomBox>();
 

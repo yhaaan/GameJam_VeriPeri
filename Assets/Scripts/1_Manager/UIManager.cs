@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class UIManager
 {
@@ -39,6 +40,10 @@ public class UIManager
         GameObject go =
             Object.Instantiate(Resources.Load<GameObject>($"Prefabs/UI/Scene/{name}"), canvasTr);
         T ui = go.GetOrAddComponent<T>();
+//        foreach (var item in ui.gameObject.GetComponentsInChildren<Button>())
+//        {
+//            item.onClick.AddListener(() => Managers.Sound.PlaySFX(nameof(SFX.ButtonEffect)));
+//        }
         sceneUI = ui;
 
         return ui;
@@ -58,6 +63,10 @@ public class UIManager
         GameObject go =
             Object.Instantiate(Resources.Load<GameObject>($"Prefabs/UI/Popup/{name}"), canvasTr);
         T ui = go.GetOrAddComponent<T>();
+        foreach (var item in ui.gameObject.GetComponentsInChildren<Button>())
+        {
+            item.onClick.AddListener(() => Managers.Sound.PlaySFX(nameof(SFX.ButtonEffect)));
+        }
         popupStack.Push(ui);
         return ui;
     }
@@ -69,6 +78,10 @@ public class UIManager
         GameObject go =
             Object.Instantiate(Resources.Load<GameObject>($"Prefabs/UI/Slot/{name}"), parent);
         T ui = go.GetOrAddComponent<T>();
+        foreach (var item in ui.gameObject.GetComponentsInChildren<Button>())
+        {
+            item.onClick.AddListener(() => Managers.Sound.PlaySFX(nameof(SFX.ButtonEffect)));
+        }
         return ui;
     }
     #endregion
