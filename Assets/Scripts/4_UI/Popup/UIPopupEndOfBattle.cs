@@ -13,6 +13,7 @@ public class UIPopupEndOfBattle : UIPopup
     [SerializeField] GameObject FailPanel;
     public override void Init()
     {
+        Time.timeScale = 0f;
         int score = Managers.Battle.Score.ExperienceScore +
             Managers.Battle.eval.EvaluateNow();
         int[] ps = { 10, 30, 60, 80, 100 };
@@ -37,6 +38,7 @@ public class UIPopupEndOfBattle : UIPopup
     }
     public void GoToMainBtn()
     {
+        Time.timeScale = 1f;
         Managers.Sound.PlayBGM("BGM", true);
         SceneManager.LoadScene("MainScene");
     }

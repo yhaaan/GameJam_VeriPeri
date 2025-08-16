@@ -65,7 +65,7 @@ public class  SoundManager
             sourceBGM.Play();
             return;
         }
-        if (sourceBGM.clip.name == name && sourceBGM.isPlaying) return;
+        if (sourceBGM.clip?.name == name && sourceBGM.isPlaying) return;
         sourceBGM.clip = Array.Find(clipBGM, clip => clip.name == name);
         sourceBGM.Play();
     }

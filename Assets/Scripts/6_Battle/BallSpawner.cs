@@ -46,6 +46,7 @@ public class BallSpawner : MonoBehaviour
         {
             while(spawnTr.childCount < Managers.Battle.maxBallCount)
             {
+                Debug.Log(spawnTr.childCount);
                 if (!spawnTr.gameObject.activeSelf) yield break;
                 // calculate index for determination of size and color
                 int size = 0;
@@ -238,28 +239,28 @@ public class BallSpawner : MonoBehaviour
         switch(effect)
         {
             case RandomBoxEffectColorBall.Spawn50BlackBallOfSize3:
-                SpawnBall(3, ColorType.Black, 50);
+                SpawnBall(3, ColorType.Black, 0);
                 break;
             case RandomBoxEffectColorBall.Spawn30BlackBallOfSize5:
-                SpawnBall(5, ColorType.Black, 30);
+                SpawnBall(5, ColorType.Black, 0);
                 break;
             case RandomBoxEffectColorBall.Spawn50PRedBallOfSize3:
-                SpawnBall(3, ColorType.Red, 50);
+                SpawnBall(3, ColorType.Red, 0);
                 break;
             case RandomBoxEffectColorBall.Spawn30PRedBallOfSize5:
-                SpawnBall(5, ColorType.Red, 30);
+                SpawnBall(5, ColorType.Red, 0);
                 break;
             case RandomBoxEffectColorBall.Spawn50PBlueBallOfSize3:
-                SpawnBall(3, ColorType.Blue, 50);
+                SpawnBall(3, ColorType.Blue, 0);
                 break;
             case RandomBoxEffectColorBall.Spawn30PBlueBallOfSize5:
-                SpawnBall(5, ColorType.Blue, 30);
+                SpawnBall(5, ColorType.Blue, 0);
                 break;
             case RandomBoxEffectColorBall.Spawn50PGreenBallOfSize3:
-                SpawnBall(3, ColorType.Green, 50);
+                SpawnBall(3, ColorType.Green, 0);
                 break;
             case RandomBoxEffectColorBall.Spawn30PGreenBallOfSize5:
-                SpawnBall(5, ColorType.Green, 30);
+                SpawnBall(5, ColorType.Green, 0);
                 break;
             case RandomBoxEffectColorBall.IncreaseMaxBall30:
                 Managers.Battle.maxBallCount += 30;

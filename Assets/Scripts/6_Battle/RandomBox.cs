@@ -10,6 +10,7 @@ public class RandomBox : MonoBehaviour
     {
         if(collision.gameObject.CompareTag("Player"))
         {
+            if (Managers.UI.FindPopup<UIPopupSelectRandomBox>() != null) return;
             Time.timeScale = 0f;
             UIPopupSelectRandomBox boxUI = Managers.UI.ShowPopupUI<UIPopupSelectRandomBox>();
             boxUI.box = this;

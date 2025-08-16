@@ -25,9 +25,9 @@ public class BattleManager : GameManager
         events.Add(EventType.BattleKillEnemy, new BattleKillEnemy());
         events.Add(EventType.BattleSpawnRandomBox, new BattleSpawnRandomBox());
         var additionalBallCount = FortuneEffectApplier.Instance?.MaxBallPlus;
-        maxBallCount = 300 + (additionalBallCount ?? 0); // Initial value, can be set dynamically
-        BattleGrowth(300, 50).Forget();
-        BattleGrowth(600, 50).Forget();
+        maxBallCount = 200 + (additionalBallCount ?? 0); // Initial value, can be set dynamically
+//        BattleGrowth(300, 50).Forget();
+//        BattleGrowth(600, 50).Forget();
     }
     async UniTaskVoid BattleGrowth(int scoreThres, int addingValue)
     {

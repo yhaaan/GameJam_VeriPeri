@@ -19,7 +19,7 @@ public class BattleSpawnRandomBox : GameEvent
     protected override bool Condition()
     {
         if (position == null) return false;
-        if (currentAchievedIndex >= grantBoxCount.Length) return false;
+        if (currentAchievedIndex+1 >= grantBoxCount.Length) return false;
         if(Managers.Battle.Score.ExperienceScore > Managers.Table.tableSpawnBox[currentAchievedIndex+1].thresholdScore)
         //if(Managers.Battle.ExpScore > spawnScoreCondition[currentAchievedIndex+1])
         {
@@ -39,12 +39,13 @@ public class BattleSpawnRandomBox : GameEvent
             bool CloseToExistingBox = false;
             do
             {
-                pos = position + new Vector2(Random.Range(-1, 1), Random.Range(-1, 1));
+                pos = position + new Vector2(Random.Range(-5, 5), Random.Range(-5, 5));
                 foreach (var existingPos in positionList)
-                    if (Vector2.Distance(pos, existingPos) < 1f)
+                    if (Vector2.Distance(pos, existingPos) < Mathf.Sqrt(2f))
                         CloseToExistingBox = true;
 
             } while (CloseToExistingBox);
+            positionList.Add(pos);
             Managers.Pool.Pop(boxPref, null, pos).GetComponent<RandomBox>().Init();
             Managers.Sound.PlayBGM(nameof(SFX.SpawnRandomBox));
 //            GameObject box = GameObject.Instantiate(Resources.Load<GameObject>("Prefabs/Battle/RandomBox"), pos, Quaternion.identity);

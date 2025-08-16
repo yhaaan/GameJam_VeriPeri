@@ -12,13 +12,13 @@ public class ColorBall : MonoBehaviour
 
     float HP, maxHP;
 
-    bool OnHitCoroutineInProgress = false;
-    Coroutine ShowHPCoroutine;
-    static float coroutineElapsedTime = 0f;
+//    bool OnHitCoroutineInProgress = false;
+//    Coroutine ShowHPCoroutine;
+//    static float coroutineElapsedTime = 0f;
 
     public void Init(Color c, int size)
     {
-        filledImage.gameObject.SetActive(true);
+        filledImage.gameObject.SetActive(false);
         filledImage.color = new Color(1f, 1f, 1f, 100f / 255f);
         // Set the color of the ball
         color = c;
@@ -37,9 +37,13 @@ public class ColorBall : MonoBehaviour
             1; // Example: max HP is 10 times the size
         HP = maxHP;
     }
-    private void OnDisable()
+    private void OnEnable()
     {
         HP = maxHP;
+        filledImage.gameObject.SetActive(false);
+    }
+    private void OnDisable()
+    {
         filledImage.fillAmount = 1f;
         filledImage.gameObject.SetActive(false);
         StopAllCoroutines();
@@ -74,54 +78,56 @@ public class ColorBall : MonoBehaviour
         Debug.Log("Damaged! : "+ damage + " Hp: " + HP);
         Instantiate(Resources.Load<GameObject>("Prefabs/Battle/hit"), transform.position, Quaternion.identity);
         HP -= damage;
+        if (!filledImage.gameObject.activeSelf)
+            filledImage.gameObject.SetActive(true);
         filledImage.fillAmount = HP / maxHP;
         CheckBallDeath();
 //        ShowHPCoroutine = StartCoroutine(ShowRemainHPGauge());
     }
 
-    IEnumerator ShowRemainHPGauge()
-    {
-        coroutineElapsedTime = 0f;
-        if(!OnHitCoroutineInProgress)
-        {
-            filledImage.gameObject.SetActive(true);
-            OnHitCoroutineInProgress = true;
-            float risingTime = 0;
-            float TargetAlpha = 100f/255f;
-            Color targetColor = new Color(1f,1f,1f,0f);
-            filledImage.color = targetColor;
-            while(risingTime < .2f)
-            {
-                targetColor.a = (.2f - risingTime) / .2f * 100f / 255f;
-                risingTime -= Time.deltaTime;
-                coroutineElapsedTime += Time.deltaTime;
-                yield return null;
-            }
-        }
-        else
-            coroutineElapsedTime = 0f;
-
-        while(coroutineElapsedTime <1f)
-        {
-            // when hte new 
-            if (coroutineElapsedTime == 0) yield break;
-
-            coroutineElapsedTime += Time.deltaTime;
-
-            if (coroutineElapsedTime < 0.6f)
-            {
-                filledImage.color = new Color(1f, 1f, 1f, 100f / 255f);
-                yield return null;
-            }
-            else
-            {
-                Color targetColor = new Color(1f, 1f, 1f, 0f);
-                targetColor.a = -250f / 255f * (1 - coroutineElapsedTime);
-                yield return null;
-            }
-        }
-        if(!OnHitCoroutineInProgress)
-            filledImage.gameObject.SetActive(false);
-        OnHitCoroutineInProgress = false;
-    }
+//    IEnumerator ShowRemainHPGauge()
+//    {
+//        coroutineElapsedTime = 0f;
+//        if(!OnHitCoroutineInProgress)
+//        {
+//            filledImage.gameObject.SetActive(true);
+//            OnHitCoroutineInProgress = true;
+//            float risingTime = 0;
+//            float TargetAlpha = 100f/255f;
+//            Color targetColor = new Color(1f,1f,1f,0f);
+//            filledImage.color = targetColor;
+//            while(risingTime < .2f)
+//            {
+//                targetColor.a = (.2f - risingTime) / .2f * 100f / 255f;
+//                risingTime -= Time.deltaTime;
+//                coroutineElapsedTime += Time.deltaTime;
+//                yield return null;
+//            }
+//        }
+//        else
+//            coroutineElapsedTime = 0f;
+//
+//        while(coroutineElapsedTime <1f)
+//        {
+//            // when hte new 
+//            if (coroutineElapsedTime == 0) yield break;
+//
+//            coroutineElapsedTime += Time.deltaTime;
+//
+//            if (coroutineElapsedTime < 0.6f)
+//            {
+//                filledImage.color = new Color(1f, 1f, 1f, 100f / 255f);
+//                yield return null;
+//            }
+//            else
+//            {
+//                Color targetColor = new Color(1f, 1f, 1f, 0f);
+//                targetColor.a = -250f / 255f * (1 - coroutineElapsedTime);
+//                yield return null;
+//            }
+//        }
+//        if(!OnHitCoroutineInProgress)
+//            filledImage.gameObject.SetActive(false);
+//        OnHitCoroutineInProgress = false;
+//    }
 }

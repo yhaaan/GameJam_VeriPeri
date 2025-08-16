@@ -13,7 +13,7 @@ public class MapCreator : MonoBehaviour
     }
     void SpawnBuildings()
     {
-        for(int i = 0; i < 30; i++)
+        for(int i = 0; i < 0; i++)
         {
             GameObject bulidingPref = buildings[Random.Range(0,buildings.Length)];
             Vector2 size = gameObject.FindChild<SpriteRenderer>("BG").bounds.size;
