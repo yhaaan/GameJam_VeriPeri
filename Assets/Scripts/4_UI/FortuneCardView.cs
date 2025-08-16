@@ -18,8 +18,35 @@ public class FortuneCardView : MonoBehaviour
     {
         _data = data;
         _onSelected = onSelected;
-        if (titleText) titleText.text = data != null ? data.title : "";
-        if (descText) descText.text = data != null ? data.description : "";
+        if (data != null)
+        {
+            // 제목은 전체 색상 적용
+            var hex = string.IsNullOrEmpty(data.colorHex) ? "#FFFFFF" : data.colorHex;
+            if (titleText) titleText.text = $"<color={hex}>{data.title}</color>";
+
+            // 설명은 앞부분(첫 마침표까지)은 기본색, 그 이후(뒤쪽 부분)만 색상 적용
+            if (descText)
+            {
+                string desc = data.description ?? string.Empty;
+                int dot = desc.IndexOf('。') >= 0 ? desc.IndexOf('。') : desc.IndexOf('.');
+                if (dot >= 0 && dot + 1 < desc.Length)
+                {
+                    string head = desc.Substring(0, dot + 1);
+                    string tail = desc.Substring(dot + 1).TrimStart();
+                    descText.text = head + " " + $"<color={hex}>{tail}</color>";
+                }
+                else
+                {
+                    // 분리 불가 시 전체 색상 적용으로 폴백
+                    descText.text = $"<color={hex}>{desc}</color>";
+                }
+            }
+        }
+        else
+        {
+            if (titleText) titleText.text = string.Empty;
+            if (descText) descText.text = string.Empty;
+        }
         if (selectButton)
         {
             selectButton.onClick.RemoveAllListeners();
