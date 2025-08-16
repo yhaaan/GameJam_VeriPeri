@@ -19,7 +19,13 @@ public class ColorBall : MonoBehaviour
 
         // initialize HP
         // for temporary
-        maxHP = size * 10f; // Example: max HP is 10 times the size
+        maxHP = 
+            size == 1? 1:
+            size == 2? 2:
+            size == 3? 3:
+            size == 4? 8:
+            size == 5? 10:
+            1; // Example: max HP is 10 times the size
         HP = maxHP;
     }
     private void OnDisable()
@@ -55,6 +61,7 @@ public class ColorBall : MonoBehaviour
     public void ApplyDamage(float damage)
     {
         Debug.Log("Damaged! : "+ damage + " Hp: " + HP);
+        Instantiate(Resources.Load<GameObject>("Prefabs/Battle/hit"), transform.position, Quaternion.identity);
         HP -= damage;
         CheckBallDeath();
     }

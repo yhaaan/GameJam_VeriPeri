@@ -1,90 +1,93 @@
 using UnityEngine;
 
+public enum MemoryGrade { B, A, S, SS, SSS }
+
 /// <summary>
-/// 등급 판정 및 보너스 계산.
-/// README 규칙에 따라 RGB 패턴 거리와 블랙 점수, 총점 조건을 반영합니다.
+/// 등급 산출 시스템: RGB 도달치와 블랙 점수를 기반으로 기억 구슬 등급 및 보너스를 계산합니다.
+/// README의 규칙을 코드로 반영합니다.
 /// </summary>
-public static class GradeSystem
+public class GradeSystem : MonoBehaviour
 {
-    public enum MemoryGrade { B, A, S, SS, SSS }
+    [Header("Bonus By Grade")]
+    public int bonusB = 0;
+    public int bonusA = 50;
+    public int bonusS = 1000;
+    public int bonusSS = 3000;
+    public int bonusSSS = 10000;
 
     /// <summary>
-    /// RGB, 블랙 점수, 총 경험 점수 기준으로 등급을 판정합니다.
+    /// RGB와 블랙 점수, 플레이 총점 등을 입력 받아 최종 등급을 계산합니다.
     /// </summary>
-    public static MemoryGrade EvaluateGrade(int r, int g, int b, int blackScore, int experienceScore)
+    public MemoryGrade EvaluateGrade(int R, int G, int B, int blackScore, int totalScore)
     {
-        // 최소 총점 1000 미만이면 B로 강등
-        if (experienceScore < 1000)
-            return MemoryGrade.B;
+        // RGB 등급 판정
+        var rgbBand = GetRgbBand(R, G, B); // 0=SSS(정확), 1=SS, 2=S, 3=A, 4=B
 
-        int dStar = MinChebyshevToTargets(r, g, b);
-
-        // 정확 일치
-        if (dStar == 0)
+        // SSS 직접 조건
+        if (rgbBand == 0)
             return MemoryGrade.SSS;
 
-        // 밴드별 RGB 등급
-        bool isSSRGB = dStar <= 20;
-        bool isSRGB = dStar <= 50;
-        bool isARGB = dStar <= 70;
+        // 블랙 점수와 밴드 기반 업그레이드
+        if (rgbBand == 1 && blackScore >= 700) // SS급 + 블랙≥700 → SSS
+            return MemoryGrade.SSS;
+        if (rgbBand == 2 && blackScore >= 500) // S급 + 블랙≥500 → SS
+            return MemoryGrade.SS;
+        if (rgbBand == 3 && blackScore >= 300) // A급 + 블랙≥300 → S
+            return MemoryGrade.S;
+        if (rgbBand == 4 && blackScore >= 300) // B급 + 블랙≥300 → A
+            return MemoryGrade.A;
 
-        // 블랙 점수 조건 결합
-        if (isSSRGB && blackScore >= 700) return MemoryGrade.SSS;
-        if (isSRGB && blackScore >= 500) return MemoryGrade.SS;
-        if (isARGB && blackScore >= 300) return MemoryGrade.S;
-
-        if (isSSRGB) return MemoryGrade.SS;
-        if (isSRGB) return MemoryGrade.S;
-        if (isARGB) return MemoryGrade.A;
-        return MemoryGrade.B;
-    }
-
-    /// <summary>
-    /// 등급별 추가 점수.
-    /// </summary>
-    public static int GetBonus(MemoryGrade grade)
-    {
-        switch (grade)
+        // 밴드에 따른 기본 등급 매핑
+        switch (rgbBand)
         {
-            case MemoryGrade.SSS: return 10000;
-            case MemoryGrade.SS: return 3000;
-            case MemoryGrade.S: return 1000;
-            case MemoryGrade.A: return 50;
-            default: return 0;
+            case 1: return MemoryGrade.SS;
+            case 2: return MemoryGrade.S;
+            case 3: return MemoryGrade.A;
+            default:
+                // B 조건: 최소 플레이 총 점수 1000 이상이어야 B, 아니면 B 유지(실패는 별도 처리)
+                if (totalScore >= 1000) return MemoryGrade.B;
+                return MemoryGrade.B;
         }
     }
 
-    /// <summary>
-    /// 추억 구슬 생성 확률(등급별).
-    /// </summary>
-    public static float GetMemoryProbability(MemoryGrade grade)
+    /// <summary>등급에 따른 추가 점수(보너스)를 반환합니다.</summary>
+    public int GetBonus(MemoryGrade grade)
     {
-        switch (grade)
+        return grade switch
         {
-            case MemoryGrade.SSS: return 1.0f; // 100%
-            case MemoryGrade.SS: return 0.8f;  // 80%
-            case MemoryGrade.S: return 0.6f;   // 60%
-            case MemoryGrade.A: return 0.3f;   // 30%
-            default: return 0.1f;              // 10%
-        }
+            MemoryGrade.SSS => bonusSSS,
+            MemoryGrade.SS => bonusSS,
+            MemoryGrade.S => bonusS,
+            MemoryGrade.A => bonusA,
+            _ => bonusB
+        };
     }
 
-    // 내부: 타겟 패턴 집합에 대한 Chebyshev 거리 최소값(d*)
-    private static int MinChebyshevToTargets(int r, int g, int b)
+    /// <summary>
+    /// RGB 밴드 계산: 목표 패턴과의 채널별 오차 max로 구간화
+    /// 0=정확일치(SSS), 1=±20(SS), 2=±50(S), 3=±70(A), 4=그 외(B)
+    /// </summary>
+    public int GetRgbBand(int R, int G, int B)
     {
-        Vector3Int[] P = new Vector3Int[]
+        Vector3Int[] targets =
         {
             new Vector3Int(255,255,255),
             new Vector3Int(255,0,0),
             new Vector3Int(0,255,0),
             new Vector3Int(0,0,255),
         };
-        int min = int.MaxValue;
-        foreach (var p in P)
+
+        int best = int.MaxValue;
+        foreach (var t in targets)
         {
-            int d = Mathf.Max(Mathf.Abs(r - p.x), Mathf.Abs(g - p.y), Mathf.Abs(b - p.z));
-            if (d < min) min = d;
+            int d = Mathf.Max(Mathf.Abs(R - t.x), Mathf.Abs(G - t.y), Mathf.Abs(B - t.z));
+            if (d < best) best = d;
         }
-        return min;
+
+        if (best == 0) return 0;
+        if (best <= 20) return 1;
+        if (best <= 50) return 2;
+        if (best <= 70) return 3;
+        return 4;
     }
 }

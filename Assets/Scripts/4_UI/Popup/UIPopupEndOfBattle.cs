@@ -14,18 +14,18 @@ public class UIPopupEndOfBattle : UIPopup
             Managers.Battle.eval.EvaluateNow();
         int[] ps = { 10, 30, 60, 80, 100 };
 
-        titleTxt.text = $"ï¿½Ã·ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½: {score}";
+        titleTxt.text = $"ÇÃ·¹ÀÌ ÃÑ Á¡¼ö: {score}";
         if(score > 1000)
         {
             resultTxt.text =
-                $"ï¿½ï¿½ï¿½: {Enum.GetName(typeof(GradeSystem.MemoryGrade), Managers.Battle.eval.grade)}\n"+
+                $"µî±Þ: {Enum.GetName(typeof(MemoryGrade), Managers.Battle.eval.grade)}\n"+
                 $"R: {(int)(Managers.Battle.RGB.R * 255)}, G: {(int)(Managers.Battle.RGB.G)}, B: {(int)(Managers.Battle.RGB.B)}\n" +
-                $"ï¿½ß¾ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½×·ï¿½ï¿½Ìµï¿½ È®ï¿½ï¿½: {ps[(int)Managers.Battle.eval.grade]}\n" +
-                "ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ß¾ïº¸ï¿½ï¿½ï¿½Ò¿ï¿½ï¿½ï¿½ È®ï¿½ï¿½ï¿½Ï¼ï¿½ï¿½ï¿½";
+                $"Ãß¾ïÀÇ ±¸½½ ¾÷±×·¹ÀÌµå È®·ü: {ps[(int)Managers.Battle.eval.grade]}\n" +
+                "°á°ú´Â Ãß¾ïº¸°ü¼Ò¿¡¼­ È®ÀÎÇÏ¼¼¿ä";
         }
         else
         {
-            resultTxt.text = "ï¿½ï¿½ï±¸ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½";
+            resultTxt.text = "±â¾ï±¸½½ ¸¸µé±â ½ÇÆÐ";
             gameObject.FindChild<Image>("BallBG").gameObject.SetActive(false);
         }
     }
