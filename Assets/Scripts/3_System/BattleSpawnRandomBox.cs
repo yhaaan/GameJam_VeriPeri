@@ -48,7 +48,7 @@ public class BattleSpawnRandomBox : GameEvent
             } while (CloseToExistingBox);
             positionList.Add(pos);
             Managers.Pool.Pop(boxPref, null, pos).GetComponent<RandomBox>().Init();
-            Managers.Sound.PlaySFX(nameof(SFX.SpawnRandomBox));
+            Managers.Sound.PlayBGM(nameof(SFX.SpawnRandomBox));
 //            GameObject box = GameObject.Instantiate(Resources.Load<GameObject>("Prefabs/Battle/RandomBox"), pos, Quaternion.identity);
 //            box.GetComponent<RandomBox>().Init();
         }
