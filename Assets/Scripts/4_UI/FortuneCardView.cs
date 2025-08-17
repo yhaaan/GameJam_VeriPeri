@@ -33,7 +33,7 @@ public class FortuneCardView : MonoBehaviour
                 {
                     string head = desc.Substring(0, dot + 1);
                     string tail = desc.Substring(dot + 1).TrimStart();
-                    descText.text = head + " " + $"<color={hex}>{tail}</color>";
+                    descText.text = head + "\n" + $"<color={hex}>{tail}</color>";
                 }
                 else
                 {
