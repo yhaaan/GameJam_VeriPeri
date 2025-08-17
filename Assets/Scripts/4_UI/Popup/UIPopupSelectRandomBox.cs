@@ -9,7 +9,7 @@ public class UIPopupSelectRandomBox : UIPopup
     public override void Init()
     {
         rerollCount = 2;
-        gameObject.FindChild<TextMeshProUGUI>("BtnTxt").text = $"리롤 {rerollCount}/2";
+        gameObject.FindChild<TextMeshProUGUI>("BtnTxt").text = $"새로고침 {rerollCount}/2";
         TableRandomBox[] tableData = Managers.Table.GetTableRandomBox(3);
         Transform cardParent = gameObject.FindChild<Transform>("CardParent");
         for(int i=-1; i<=1; i++)
