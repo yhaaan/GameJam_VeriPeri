@@ -30,7 +30,7 @@ public class  SoundManager
         clipBGM = Resources.LoadAll<AudioClip>("Audio/BGM");
         clipSFX = Resources.LoadAll<AudioClip>("Audio/SFX");
 
-        VolumeInit(-10f);
+        VolumeInit(-80f, true);
     }
 
     void VolumeInit( float defaultValue, bool force = false)
@@ -53,7 +53,7 @@ public class  SoundManager
     {
         string name = Enum.GetName(typeof(AudioType), type);
         PlayerPrefs.SetFloat(name, value);
-        audioMixer.SetFloat(name, value);
+        audioMixer.SetFloat(name, Mathf.Log10(value)*20);
     }
 
     public void PlayBGM(string name, bool force = false)
